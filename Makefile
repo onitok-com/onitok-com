@@ -1,6 +1,9 @@
-.PHONY: publish validate
+.PHONY: test publish validate
 
-publish:
+test:
+	php tests/test_dsl.php
+
+publish: validate test
 	bash deploy/publish-plesk.sh
 
 validate:
