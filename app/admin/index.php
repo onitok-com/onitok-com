@@ -35,18 +35,22 @@ $email = $actor !== null ? htmlspecialchars((string)$actor['email'], ENT_QUOTES 
     .login-box { max-width:520px; margin:80px auto; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:34px; text-align:center; }
     .login-box h1 { font-size:1.5rem; margin-bottom:12px; }
     .login-box p { color:var(--muted); margin-bottom:24px; line-height:1.6; }
-    .studio { display:grid; grid-template-columns:460px 1fr; height:calc(100vh - 61px); }
-    .left { padding:18px; overflow-y:auto; border-right:1px solid var(--border); display:flex; flex-direction:column; gap:14px; }
+    .studio { display:grid; grid-template-columns:var(--left-w, minmax(360px, 30%)) 1fr; height:calc(100vh - 61px); }
+    .left { padding:14px 16px; overflow-y:auto; border-right:1px solid var(--border); display:flex; flex-direction:column; gap:11px; }
     .right { display:flex; flex-direction:column; background:#050814; }
-    .preview-bar { padding:8px 14px; background:#0f162d; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; font-size:0.82rem; color:var(--muted); }
+    .preview-bar { padding:8px 14px; background:#0f162d; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; font-size:0.82rem; color:var(--muted); gap:10px; flex-wrap:wrap; }
     iframe { width:100%; height:100%; border:none; background:#0b1020; }
-    label { font-size:0.82rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--accent); display:block; margin-bottom:6px; }
-    textarea, input { width:100%; background:#0b1020; color:var(--text); border:1px solid var(--border); border-radius:8px; padding:10px; font-family:inherit; font-size:0.92rem; }
-    textarea.mono-ed { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.78rem; min-height:180px; }
+    label { font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--accent); display:block; margin-bottom:5px; }
+    textarea, input { width:100%; background:#0b1020; color:var(--text); border:1px solid var(--border); border-radius:8px; padding:9px 10px; font-family:inherit; font-size:0.9rem; }
+    textarea.mono-ed { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.78rem; min-height:280px; resize:vertical; white-space:pre; overflow-x:auto; }
     .chips { display:flex; flex-wrap:wrap; gap:6px; }
     .chip { background:#172142; border:1px solid var(--border); color:#cbd5e1; border-radius:999px; padding:5px 10px; font-size:0.76rem; cursor:pointer; }
     .chip:hover { border-color:var(--accent); color:#fff; }
     .row { display:flex; gap:8px; flex-wrap:wrap; }
+    .actions-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .actions-grid .btn { width:100%; justify-content:center; padding:9px 10px; font-size:0.84rem; }
+    .width-btn { padding:4px 9px; font-size:0.76rem; }
+    .width-btn.active { border-color:var(--accent); color:var(--accent); }
     .status { font-size:0.84rem; padding:8px 10px; border-radius:8px; border:1px solid var(--border); background:#0b1020; }
     .status.ok { border-color:var(--ok); color:var(--ok); }
     .status.err { border-color:var(--err); color:var(--err); }
@@ -94,9 +98,9 @@ $email = $actor !== null ? htmlspecialchars((string)$actor['email'], ENT_QUOTES 
         <button class="chip" type="button" data-nl="układ klasyczny; pokaż kompatybilność; zmień kolor na #38BDF8; wyróżnij local-box">Reset klasyczny</button>
       </div>
 
-      <div class="row">
-        <button id="proposeBtn" class="btn btn-primary" type="button">1. Proponuj (DSL + Podgląd)</button>
-        <button id="applyBtn" class="btn btn-ok" type="button" disabled>2. Opublikuj na onitok.com</button>
+      <div class="actions-grid">
+        <button id="proposeBtn" class="btn btn-primary" type="button">1. Proponuj (Podgląd)</button>
+        <button id="applyBtn" class="btn btn-ok" type="button" disabled>2. Opublikuj</button>
       </div>
 
       <div id="statusBox" class="status">Gotowy. Wpisz polecenie po polsku lub wybierz szablon powyżej.</div>
@@ -120,7 +124,12 @@ $email = $actor !== null ? htmlspecialchars((string)$actor['email'], ENT_QUOTES 
     <section class="right">
       <div class="preview-bar">
         <span id="previewLabel">Podgląd na żywo: aktualna opublikowana wersja</span>
-        <button id="previewJsonBtn" class="btn" type="button" style="padding:4px 10px;font-size:0.78rem;">Odśwież podgląd z JSON</button>
+        <div class="row" style="align-items:center;">
+          <button class="btn width-btn active" type="button" data-left="minmax(360px, 30%)">30%</button>
+          <button class="btn width-btn" type="button" data-left="45%">45%</button>
+          <button class="btn width-btn" type="button" data-left="60%">60%</button>
+          <button id="previewJsonBtn" class="btn" type="button" style="padding:4px 10px;font-size:0.78rem;">Odśwież podgląd z JSON</button>
+        </div>
       </div>
       <iframe id="previewFrame" title="Podgląd onitok.com"></iframe>
     </section>
@@ -210,6 +219,14 @@ $email = $actor !== null ? htmlspecialchars((string)$actor['email'], ENT_QUOTES 
           historyList.appendChild(div);
         }
       }
+
+      document.querySelectorAll('.width-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.width-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.querySelector('.studio').style.setProperty('--left-w', btn.getAttribute('data-left'));
+        });
+      });
 
       document.querySelectorAll('.chip').forEach((btn) => {
         btn.addEventListener('click', () => {
