@@ -37,6 +37,7 @@ ssh -o BatchMode=yes "${PLESK_HOST}" "
   /opt/plesk/php/8.3/bin/php -l ${APP_LIB_DIR}/OnitokPageDsl.php
   /opt/plesk/php/8.3/bin/php -l ${APP_LIB_DIR}/OnitokAuth.php
   /opt/plesk/php/8.3/bin/php -l ${APP_LIB_DIR}/OnitokRenderer.php
+  /opt/plesk/php/8.3/bin/php -l ${APP_LIB_DIR}/OnitokOqllm.php
   /opt/plesk/php/8.3/bin/php -l ${HTTPDOCS_DIR}/index.php
   /opt/plesk/php/8.3/bin/php -l ${ADMIN_DIR}/api.php
   /opt/plesk/php/8.3/bin/php -l ${ADMIN_DIR}/auth-callback.php
@@ -46,7 +47,7 @@ ssh -o BatchMode=yes "${PLESK_HOST}" "
 echo "=== 6. Live HTTPS verification ==="
 curl -sfI https://onitok.com/ | head -n 6
 curl -sf https://onitok.com/ | grep -o "<!-- onitok-dsl [^>]*-->"
-curl -sf https://onitok.com/?op=config | python3 -c "import sys,json; d=json.load(sys.stdin); assert d['schema']=='dsllm.onitok-page/1'; print('config rev:', d['revision'])"
+curl -sf https://onitok.com/?op=config | python3 -c "import sys,json; d=json.load(sys.stdin); assert d['schema'] in ('dsllm.onitok-page/1','dsllm.onitok-page/2'); print('config rev:', d['revision'], d['schema'])"
 curl -sf https://onitok.com/?op=openapi | python3 -c "import sys,json; d=json.load(sys.stdin); assert d['openapi']=='3.1.0'; print('openapi:', d['openapi'])"
 curl -sfI https://admin.onitok.com/ | head -n 4
 echo "=== Published https://onitok.com/ and https://admin.onitok.com/ successfully ==="

@@ -9,8 +9,10 @@ $libDir = getenv('ONITOK_LIB_DIR') ?: (is_dir(dirname(__DIR__) . '/onitok-dsl-ap
 require_once $libDir . '/OnitokPageDsl.php';
 require_once $libDir . '/OnitokAuth.php';
 require_once $libDir . '/OnitokRenderer.php';
+require_once $libDir . '/OnitokOqllm.php';
 
 use Onitok\Dsl\OnitokAuth;
+use Onitok\Dsl\OnitokOqllm;
 use Onitok\Dsl\OnitokPageDsl;
 use Onitok\Dsl\OnitokRenderer;
 
@@ -58,6 +60,9 @@ try {
     if ($op === 'history' && $method === 'GET') {
         $sendJson(200, ['items' => OnitokPageDsl::history()]);
     }
+    if ($op === 'oqllm/status' && $method === 'GET') {
+        $sendJson(200, ['ok' => true] + OnitokOqllm::status());
+    }
 
     if ($method !== 'POST') {
         $sendJson(405, ['ok' => false, 'error' => 'Metoda niedozwolona.']);
@@ -69,12 +74,24 @@ try {
         $sendJson(400, ['ok' => false, 'error' => 'Wymagane poprawne ciało JSON.']);
     }
 
+    if ($op === 'oqllm/config') {
+        $saved = OnitokOqllm::saveConfig($body);
+        $sendJson(200, ['ok' => true] + $saved);
+    }
+
     if ($op === 'propose') {
         $text = (string)($body['text'] ?? '');
         if (trim($text) === '' || mb_strlen($text, 'UTF-8') > 2000) {
             $sendJson(422, ['ok' => false, 'error' => 'Podaj polecenie tekstowe (1–2000 znaków).']);
         }
-        $res = OnitokPageDsl::propose($text, OnitokPageDsl::current());
+        $engine = (string)($body['engine'] ?? 'rules');
+        $current = OnitokPageDsl::current();
+        if ($engine === 'oqllm') {
+            $model = isset($body['model']) ? (string)$body['model'] : null;
+            $res = OnitokOqllm::proposeViaOqllm($text, $current, $model);
+        } else {
+            $res = OnitokPageDsl::propose($text, $current);
+        }
         $sendJson(200, ['ok' => true] + $res);
     }
 

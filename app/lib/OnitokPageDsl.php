@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace Onitok\Dsl;
 
 /**
- * Validated NL -> DSL page configuration engine for onitok.com,
+ * Validated NL -> DSL page, menu, and B2B offer engine for onitok.com (dsllm.onitok-page/2),
  * modeled on oqlos/dsllm (StudioDsl.php + natural.py).
  */
 final class OnitokPageDsl
 {
-    public const SCHEMA = 'dsllm.onitok-page/1';
+    public const SCHEMA = 'dsllm.onitok-page/2';
+    public const LEGACY_SCHEMA = 'dsllm.onitok-page/1';
     public const LAYOUTS = ['classic', 'compact', 'pricing-first', 'light', 'split-hero'];
     public const SECTION_IDS = ['hero', 'bezpieczenstwo', 'architektura', 'pakiety', 'kompatybilnosc', 'kontakt'];
     public const PACKAGE_IDS = ['start', 'local-box', 'autonomous-pro', 'msp'];
@@ -49,6 +50,7 @@ final class OnitokPageDsl
                 'cta_secondary_pl' => 'Umów wdrożenie pilotażowe (15 min)',
                 'cta_secondary_en' => 'Book a 15-min pilot setup',
                 'contact_email' => 'info@prototypowanie.pl',
+                'footer_pl' => 'onitok.com — Zero-Trust Identity, Vault & MCP Auth Appliance',
             ],
             'theme' => [
                 'accent' => '#38BDF8',
@@ -56,13 +58,75 @@ final class OnitokPageDsl
                 'bg' => '#0B1020',
                 'layout' => 'classic',
             ],
+            'menu' => [
+                ['id' => 'bezpieczenstwo', 'label_pl' => 'Bezpieczeństwo', 'label_en' => 'Security', 'href' => '#bezpieczenstwo', 'enabled' => true, 'external' => false],
+                ['id' => 'architektura', 'label_pl' => 'Architektura', 'label_en' => 'Architecture', 'href' => '#architektura', 'enabled' => true, 'external' => false],
+                ['id' => 'pakiety', 'label_pl' => 'Pakiety', 'label_en' => 'Pricing', 'href' => '#pakiety', 'enabled' => true, 'external' => false],
+                ['id' => 'kompatybilnosc', 'label_pl' => 'Kompatybilność', 'label_en' => 'Compatibility', 'href' => '#kompatybilnosc', 'enabled' => true, 'external' => false],
+                ['id' => 'kontakt', 'label_pl' => 'Kontakt', 'label_en' => 'Contact', 'href' => '#kontakt', 'enabled' => true, 'external' => false],
+                ['id' => 'docs', 'label_pl' => 'Dokumentacja', 'label_en' => 'Docs', 'href' => 'https://docs.onitok.com/', 'enabled' => true, 'external' => true],
+            ],
             'sections' => [
-                ['id' => 'hero', 'label_pl' => 'Hero', 'label_en' => 'Hero', 'enabled' => true],
-                ['id' => 'bezpieczenstwo', 'label_pl' => 'Bezpieczeństwo', 'label_en' => 'Security', 'enabled' => true],
-                ['id' => 'architektura', 'label_pl' => 'Architektura', 'label_en' => 'Architecture', 'enabled' => true],
-                ['id' => 'pakiety', 'label_pl' => 'Pakiety', 'label_en' => 'Pricing', 'enabled' => true],
-                ['id' => 'kompatybilnosc', 'label_pl' => 'Kompatybilność', 'label_en' => 'Compatibility', 'enabled' => true],
-                ['id' => 'kontakt', 'label_pl' => 'Kontakt', 'label_en' => 'Contact', 'enabled' => true],
+                [
+                    'id' => 'hero',
+                    'label_pl' => 'Hero',
+                    'label_en' => 'Hero',
+                    'heading_pl' => 'Lokalna infrastruktura dla autonomicznych agentów AI',
+                    'heading_en' => 'Local Zero-Trust infrastructure for autonomous AI agents',
+                    'sub_pl' => 'Bez otwierania portów na routerze i bez haseł w promptach.',
+                    'sub_en' => 'No router port-forwarding and no raw passwords in prompts.',
+                    'enabled' => true,
+                ],
+                [
+                    'id' => 'bezpieczenstwo',
+                    'label_pl' => 'Bezpieczeństwo',
+                    'label_en' => 'Security',
+                    'heading_pl' => 'Koniec z hasłami w promptach i wtyczkach przeglądarkowych',
+                    'heading_en' => 'No more passwords in prompts or browser extensions',
+                    'sub_pl' => 'Trzy bariery, które blokują wdrożenie agentów AI w firmach — rozwiązane od ręki jednym urządzeniem lub stosem Docker.',
+                    'sub_en' => 'Three blockers stopping enterprise AI adoption — solved out of the box with a single appliance or Docker stack.',
+                    'enabled' => true,
+                ],
+                [
+                    'id' => 'architektura',
+                    'label_pl' => 'Architektura',
+                    'label_en' => 'Architecture',
+                    'heading_pl' => 'Jedno pudełko w LAN. Pełna izolacja sieci wewnętrznej.',
+                    'heading_en' => 'One box on your LAN. Fully isolated internal plane.',
+                    'sub_pl' => 'Tylko brama TLS (Caddy) rozmawia z siecią biurową. Bazy tożsamości, sejf sekretów i brama MCP działają w odciętej sieci wewnętrznej.',
+                    'sub_en' => 'Only the TLS ingress (Caddy) touches your office LAN. Identity, secret vault, and MCP gate run on an isolated internal network.',
+                    'enabled' => true,
+                ],
+                [
+                    'id' => 'pakiety',
+                    'label_pl' => 'Pakiety',
+                    'label_en' => 'Pricing',
+                    'heading_pl' => 'Wybierz model wdrożenia dopasowany do Twojej firmy',
+                    'heading_en' => 'Choose the deployment model that fits your organization',
+                    'sub_pl' => 'Od szybkiego startu na własnym serwerze Docker po gotowe pudełko sprzętowe „wepnij w router” lub edycję dla grup kapitałowych i MSP.',
+                    'sub_en' => 'From a 15-minute Docker stack on your server to a preconfigured hardware appliance or multi-tenant MSP platform.',
+                    'enabled' => true,
+                ],
+                [
+                    'id' => 'kompatybilnosc',
+                    'label_pl' => 'Kompatybilność',
+                    'label_en' => 'Compatibility',
+                    'heading_pl' => 'Dopasowane do każdej sieci firmowej',
+                    'heading_en' => 'Works in every corporate network setup',
+                    'sub_pl' => 'Obsługa SOHO, Windows AD DNS, alternatywnych portów ingress oraz sieci offline.',
+                    'sub_en' => 'Supports SOHO routers, Windows AD DNS, custom ingress ports, and air-gapped networks.',
+                    'enabled' => true,
+                ],
+                [
+                    'id' => 'kontakt',
+                    'label_pl' => 'Kontakt',
+                    'label_en' => 'Contact',
+                    'heading_pl' => 'Gotowy na bezpieczne agenty AI w swojej sieci?',
+                    'heading_en' => 'Ready for secure local AI agents on your network?',
+                    'sub_pl' => 'Napisz do nas — w 15 minut pokażemy działanie Onitok Local Box na żywo w cyfrowym bliźniaku sieci i dobierzemy wariant do Twojego routera i zespołu.',
+                    'sub_en' => 'Get in touch — in 15 minutes we will demo Onitok Local Box live inside our network digital twin and match the right package to your infrastructure.',
+                    'enabled' => true,
+                ],
             ],
             'packages' => [
                 [
@@ -145,6 +209,36 @@ final class OnitokPageDsl
         ];
     }
 
+    /** Upgrade stored v1 profiles in-memory after SHA-256 verification. */
+    public static function migrate(array $profile): array
+    {
+        $base = self::base();
+        if (($profile['schema'] ?? '') === self::LEGACY_SCHEMA) {
+            $profile['schema'] = self::SCHEMA;
+        }
+        if (is_array($profile['brand'] ?? null) && empty($profile['brand']['footer_pl'])) {
+            $profile['brand']['footer_pl'] = $base['brand']['footer_pl'];
+        }
+        if (!isset($profile['menu']) || !is_array($profile['menu'])) {
+            $profile['menu'] = $base['menu'];
+        }
+        if (is_array($profile['sections'] ?? null)) {
+            $baseSec = array_column($base['sections'], null, 'id');
+            foreach ($profile['sections'] as $i => $sec) {
+                $id = (string)($sec['id'] ?? '');
+                if (!isset($baseSec[$id])) {
+                    continue;
+                }
+                foreach (['heading_pl', 'heading_en', 'sub_pl', 'sub_en'] as $k) {
+                    if (empty($sec[$k])) {
+                        $profile['sections'][$i][$k] = $baseSec[$id][$k];
+                    }
+                }
+            }
+        }
+        return $profile;
+    }
+
     public static function storeDir(?string $dataDir = null): string
     {
         if ($dataDir !== null && $dataDir !== '') {
@@ -188,6 +282,18 @@ final class OnitokPageDsl
         return strtoupper($value);
     }
 
+    private static function safeHref(mixed $value): string
+    {
+        self::check(is_string($value), 422, 'Wymagany poprawny adres URL linku.');
+        $href = trim($value);
+        self::check(
+            preg_match('/^(#[a-z0-9-]+|\/[A-Za-z0-9._\/-]*|https:\/\/[^\s"\'<>]+)$/D', $href) === 1,
+            422,
+            'Niedozwolony schemat adresu linku (dozwolone tylko #kotwica, /ścieżka lub https://).'
+        );
+        return $href;
+    }
+
     private static function closedKeys(array $actual, array $expected): void
     {
         $a = array_keys($actual);
@@ -199,6 +305,7 @@ final class OnitokPageDsl
 
     public static function validate(array $c, int $expectedRevision): array
     {
+        $c = self::migrate($c);
         $base = self::base();
         self::closedKeys($c, array_keys($base));
         self::check(($c['schema'] ?? null) === self::SCHEMA, 422, 'Nieprawidłowa wersja schematu DSL.');
@@ -212,7 +319,7 @@ final class OnitokPageDsl
                 self::check(filter_var($email, FILTER_VALIDATE_EMAIL) !== false, 422, 'Nieprawidłowy adres e-mail kontaktowy.');
                 $c['brand'][$k] = strtolower($email);
             } else {
-                $max = str_starts_with($k, 'lead_') ? 600 : 180;
+                $max = str_starts_with($k, 'lead_') ? 600 : 220;
                 $c['brand'][$k] = self::text($c['brand'][$k], $max);
             }
         }
@@ -224,16 +331,34 @@ final class OnitokPageDsl
         $c['theme']['bg'] = self::hexColor($c['theme']['bg']);
         self::check(is_string($c['theme']['layout']) && in_array($c['theme']['layout'], self::LAYOUTS, true), 422, 'Nieznany układ strony.');
 
+        self::check(is_array($c['menu'] ?? null) && array_is_list($c['menu']) && count($c['menu']) <= 12, 422, 'Nieprawidłowa lista pozycji menu.');
+        $seenMenu = [];
+        foreach ($c['menu'] as $idx => $item) {
+            self::check(is_array($item), 422);
+            self::closedKeys($item, ['id', 'label_pl', 'label_en', 'href', 'enabled', 'external']);
+            $id = $item['id'];
+            self::check(is_string($id) && preg_match('/^[a-z0-9][a-z0-9-]{0,32}$/D', $id) === 1 && !isset($seenMenu[$id]), 422, 'Nieprawidłowy lub zduplikowany identyfikator menu.');
+            $seenMenu[$id] = true;
+            $c['menu'][$idx]['label_pl'] = self::text($item['label_pl'], 48);
+            $c['menu'][$idx]['label_en'] = self::text($item['label_en'], 48);
+            $c['menu'][$idx]['href'] = self::safeHref($item['href']);
+            self::check(is_bool($item['enabled']) && is_bool($item['external']), 422);
+        }
+
         self::check(is_array($c['sections'] ?? null) && array_is_list($c['sections']), 422);
         $seenSec = [];
         foreach ($c['sections'] as $idx => $sec) {
             self::check(is_array($sec), 422);
-            self::closedKeys($sec, ['id', 'label_pl', 'label_en', 'enabled']);
+            self::closedKeys($sec, ['id', 'label_pl', 'label_en', 'heading_pl', 'heading_en', 'sub_pl', 'sub_en', 'enabled']);
             $id = $sec['id'];
             self::check(is_string($id) && in_array($id, self::SECTION_IDS, true) && !isset($seenSec[$id]), 422, 'Nieprawidłowa lub zduplikowana sekcja.');
             $seenSec[$id] = true;
             $c['sections'][$idx]['label_pl'] = self::text($sec['label_pl'], 64);
             $c['sections'][$idx]['label_en'] = self::text($sec['label_en'], 64);
+            $c['sections'][$idx]['heading_pl'] = self::text($sec['heading_pl'], 240);
+            $c['sections'][$idx]['heading_en'] = self::text($sec['heading_en'], 240);
+            $c['sections'][$idx]['sub_pl'] = self::text($sec['sub_pl'], 450);
+            $c['sections'][$idx]['sub_en'] = self::text($sec['sub_en'], 450);
             self::check(is_bool($sec['enabled']), 422);
             if ($id === 'hero') {
                 self::check($sec['enabled'] === true, 422, 'Sekcja hero nie może zostać ukryta.');
@@ -251,13 +376,13 @@ final class OnitokPageDsl
             self::check(is_string($id) && in_array($id, self::PACKAGE_IDS, true) && !isset($seenPkg[$id]), 422, 'Nieprawidłowy lub zduplikowany pakiet.');
             $seenPkg[$id] = true;
             foreach (['name', 'sub_pl', 'sub_en', 'price', 'unit', 'cta_pl', 'cta_en'] as $field) {
-                $c['packages'][$idx][$field] = self::text($pkg[$field], 200);
+                $c['packages'][$idx][$field] = self::text($pkg[$field], 220);
             }
             self::check(is_bool($pkg['featured']) && is_bool($pkg['enabled']), 422);
             if ($pkg['enabled']) {
                 $enabledPkgCount++;
             }
-            self::check(is_array($pkg['features']) && array_is_list($pkg['features']) && count($pkg['features']) >= 1 && count($pkg['features']) <= 12, 422);
+            self::check(is_array($pkg['features']) && array_is_list($pkg['features']) && count($pkg['features']) >= 1 && count($pkg['features']) <= 12, 422, 'Pakiet musi zawierać od 1 do 12 punktów.');
             foreach ($pkg['features'] as $fIdx => $feat) {
                 $c['packages'][$idx]['features'][$fIdx] = self::text($feat, 160);
             }
@@ -295,7 +420,7 @@ final class OnitokPageDsl
         self::check(is_array($row), 404, 'Nie ma takiej wersji.');
         $calc = hash('sha256', self::json($row['profile']));
         self::check(hash_equals((string)($row['sha'] ?? ''), $calc), 409, 'Niespójna suma SHA-256 konfiguracji.');
-        return $row['profile'];
+        return self::migrate($row['profile']);
     }
 
     public static function history(?string $dataDir = null): array
@@ -421,11 +546,29 @@ final class OnitokPageDsl
         return null;
     }
 
+    private static function findMenuIndex(string $plainText, array $menu): ?int
+    {
+        foreach ($menu as $i => $item) {
+            $candidates = [
+                self::plain((string)$item['id']),
+                self::plain((string)$item['label_pl']),
+                self::plain((string)$item['label_en']),
+            ];
+            foreach ($candidates as $term) {
+                if ($term !== '' && preg_match('/\b' . preg_quote($term, '/') . '\b/u', $plainText) === 1) {
+                    return $i;
+                }
+            }
+        }
+        return null;
+    }
+
     public static function propose(string $input, array $current): array
     {
+        $current = self::migrate($current);
         $c = $current;
         $unmatched = [];
-        $splitPattern = '/[\n;]+|,\s*(?=(?:przenieś|przenies|ukryj|wyłącz|wylacz|pokaż|pokaz|włącz|wlacz|przywróć|przywroc|zmień|zmien|ustaw|kolor|akcent|układ|uklad|motyw|cena|wyróżnij|wyroznij|polecany|tytuł|tytul|opis|podtytuł|podtytul|cta|kontakt)\b)/iu';
+        $splitPattern = '/[\n;]+|,\s*(?=(?:przenieś|przenies|ukryj|wyłącz|wylacz|pokaż|pokaz|włącz|wlacz|przywróć|przywroc|zmień|zmien|ustaw|dodaj|usuń|usun|skasuj|kolor|akcent|układ|uklad|motyw|cena|cenę|wyróżnij|wyroznij|polecany|tytuł|tytul|opis|podtytuł|podtytul|cta|badge|kontakt|stopk)\b)/iu';
         foreach (preg_split($splitPattern, $input) ?: [] as $rawLine) {
             $line = trim($rawLine);
             if ($line === '') {
@@ -434,6 +577,204 @@ final class OnitokPageDsl
             $t = self::plain($line);
             $matched = false;
 
+            // 1. Menu rules (checked before sections/packages)
+            if (preg_match('/\b(menu|nawigacj)\b/u', $t) === 1) {
+                if (preg_match('/^dodaj\s+(?:link\s+)?(?:do|w)\s+menu\s+(.+?)\s+(#[a-z0-9-]+|\/[A-Za-z0-9._\/-]*|https?:\/\/\S+|javascript:\S+)$/iuD', $line, $m) === 1) {
+                    $label = trim($m[1], " \"'„”");
+                    $href = trim($m[2]);
+                    $slug = preg_replace('/[^a-z0-9-]+/', '-', self::plain($label));
+                    $slug = trim((string)$slug, '-') ?: ('link-' . (count($c['menu']) + 1));
+                    $c['menu'][] = [
+                        'id' => substr($slug, 0, 32),
+                        'label_pl' => $label,
+                        'label_en' => $label,
+                        'href' => $href,
+                        'enabled' => true,
+                        'external' => str_starts_with($href, 'https://'),
+                    ];
+                    continue;
+                }
+                if (preg_match('/^(?:zmień|zmien|ustaw)\s+(?:nazw[ęa]\s+(?:pozycji\s+|w\s+)?)?(?:menu|pozycji)\s+(.+?)\s+na\s+(.+)$/iuD', $line, $m) === 1) {
+                    $idx = self::findMenuIndex(self::plain($m[1]), $c['menu']);
+                    if ($idx !== null) {
+                        $c['menu'][$idx]['label_pl'] = trim($m[2], " \"'„”");
+                        continue;
+                    }
+                }
+                $idx = self::findMenuIndex($t, $c['menu']);
+                if ($idx !== null) {
+                    if (preg_match('/\b(usun|skasuj)\b/u', $t) === 1) {
+                        $targetId = $c['menu'][$idx]['id'];
+                        if (in_array($targetId, self::SECTION_IDS, true) || $targetId === 'docs') {
+                            $c['menu'][$idx]['enabled'] = false;
+                        } else {
+                            array_splice($c['menu'], $idx, 1);
+                        }
+                        continue;
+                    }
+                    if (preg_match('/\b(ukryj|wylacz)\b/u', $t) === 1) {
+                        $c['menu'][$idx]['enabled'] = false;
+                        continue;
+                    }
+                    if (preg_match('/\b(pokaz|wlacz|przywroc)\b/u', $t) === 1) {
+                        $c['menu'][$idx]['enabled'] = true;
+                        continue;
+                    }
+                    if (preg_match('/\b(poczatek|pierwsz)\b/u', $t) === 1) {
+                        $item = array_splice($c['menu'], $idx, 1)[0];
+                        array_unshift($c['menu'], $item);
+                        continue;
+                    }
+                    if (preg_match('/\b(koniec|ostatni)\b/u', $t) === 1) {
+                        $item = array_splice($c['menu'], $idx, 1)[0];
+                        $c['menu'][] = $item;
+                        continue;
+                    }
+                }
+            }
+
+            // 2. Package / Offer rules (checked BEFORE generic section/brand rules)
+            $pkgId = self::findPackageId($t);
+            $looksLikePackageCmd = $pkgId !== null && (
+                preg_match('/\b(pakiet|pakietu|cen[aey]|wyroznij|polecan|punkt|funkcj|cech)\b/u', $t) === 1
+                || preg_match('/^cena\b/u', $t) === 1
+            );
+            if ($looksLikePackageCmd) {
+                if (preg_match('/^(?:(?:zmień|zmien|ustaw)\s+)?cen[aęey]\s+(?:pakietu\s+)?(.+?)\s+na\s+(.+)$/iuD', $line, $m) === 1) {
+                    $val = trim($m[2], " \"'„”");
+                    foreach ($c['packages'] as $i => $pkg) {
+                        if ($pkg['id'] === $pkgId) {
+                            $c['packages'][$i]['price'] = $val;
+                            $matched = true;
+                        }
+                    }
+                    if ($matched) {
+                        continue;
+                    }
+                }
+                if (preg_match('/^(?:(?:zmień|zmien|ustaw)\s+)?nazw[ęa]\s+pakietu\s+.+?\s+na\s+(.+)$/iuD', $line, $m) === 1) {
+                    $val = trim($m[1], " \"'„”");
+                    foreach ($c['packages'] as $i => $pkg) {
+                        if ($pkg['id'] === $pkgId) {
+                            $c['packages'][$i]['name'] = $val;
+                            $matched = true;
+                        }
+                    }
+                    if ($matched) {
+                        continue;
+                    }
+                }
+                if (preg_match('/^(?:(?:zmień|zmien|ustaw)\s+)?(?:opis|podtytuł|podtytul)\s+pakietu\s+.+?\s+na\s+(.+)$/iuD', $line, $m) === 1) {
+                    $val = trim($m[1], " \"'„”");
+                    foreach ($c['packages'] as $i => $pkg) {
+                        if ($pkg['id'] === $pkgId) {
+                            $c['packages'][$i]['sub_pl'] = $val;
+                            $matched = true;
+                        }
+                    }
+                    if ($matched) {
+                        continue;
+                    }
+                }
+                if (preg_match('/^(?:(?:zmień|zmien|ustaw)\s+)?(?:przycisk|cta)\s+pakietu\s+.+?\s+na\s+(.+)$/iuD', $line, $m) === 1) {
+                    $val = trim($m[1], " \"'„”");
+                    foreach ($c['packages'] as $i => $pkg) {
+                        if ($pkg['id'] === $pkgId) {
+                            $c['packages'][$i]['cta_pl'] = $val;
+                            $matched = true;
+                        }
+                    }
+                    if ($matched) {
+                        continue;
+                    }
+                }
+                if (preg_match('/^dodaj\s+(?:punkt|funkcj[ęe]|cech[ęe])\s+(?:do|w)\s+pakietu\s+[^\s:=]+\s*[:=-]?\s*(.+)$/iuD', $line, $m) === 1) {
+                    $val = trim($m[1], " \"'„”");
+                    foreach ($c['packages'] as $i => $pkg) {
+                        if ($pkg['id'] === $pkgId) {
+                            $c['packages'][$i]['features'][] = $val;
+                            $matched = true;
+                        }
+                    }
+                    if ($matched) {
+                        continue;
+                    }
+                }
+                if (preg_match('/^(?:usuń|usun|skasuj)\s+(?:punkt|funkcj[ęe]|cech[ęe])\s+(?:z|w)\s+pakietu\s+[^\s:=]+\s*[:=-]?\s*(.+)$/iuD', $line, $m) === 1) {
+                    $frag = self::plain(trim($m[1], " \"'„”"));
+                    foreach ($c['packages'] as $i => $pkg) {
+                        if ($pkg['id'] === $pkgId) {
+                            $filtered = array_values(array_filter(
+                                $pkg['features'],
+                                static fn(string $f): bool => !str_contains(self::plain($f), $frag)
+                            ));
+                            self::check(count($filtered) < count($pkg['features']), 422, 'Nie znaleziono pasującego punktu pakietu do usunięcia.');
+                            $c['packages'][$i]['features'] = $filtered;
+                            $matched = true;
+                        }
+                    }
+                    if ($matched) {
+                        continue;
+                    }
+                }
+                if (preg_match('/\b(wyroznij|polecan[ay])\b/u', $t) === 1) {
+                    foreach ($c['packages'] as $i => $pkg) {
+                        $c['packages'][$i]['featured'] = ($pkg['id'] === $pkgId);
+                    }
+                    continue;
+                }
+                if (preg_match('/^przenie[śs]\s+pakiet\b/u', $t) === 1) {
+                    $pos = null;
+                    foreach ($c['packages'] as $i => $pkg) {
+                        if ($pkg['id'] === $pkgId) {
+                            $pos = $i;
+                            break;
+                        }
+                    }
+                    if ($pos !== null) {
+                        $moved = array_splice($c['packages'], $pos, 1)[0];
+                        if (preg_match('/\b(poczatek|gore|gora|pierwsz)\b/u', $t) === 1) {
+                            array_unshift($c['packages'], $moved);
+                            continue;
+                        }
+                        if (preg_match('/\b(koniec|dol|ostatni)\b/u', $t) === 1) {
+                            $c['packages'][] = $moved;
+                            continue;
+                        }
+                    }
+                }
+                if (preg_match('/\b(pokaz|wlacz|przywroc|ukryj|wylacz)\b/u', $t) === 1) {
+                    $enable = preg_match('/\b(pokaz|wlacz|przywroc)\b/u', $t) === 1;
+                    foreach ($c['packages'] as $i => $pkg) {
+                        if ($pkg['id'] === $pkgId) {
+                            $c['packages'][$i]['enabled'] = $enable;
+                        }
+                    }
+                    continue;
+                }
+            }
+
+            // 3. Section heading / subtitle rules (checked BEFORE generic brand title/opis!)
+            if (preg_match('/^(?:(?:zmień|zmien|ustaw)\s+)?(nagłówek|naglowek|tytuł|tytul|opis|podtytuł|podtytul)\s+(?:sekcji\s+)?(.+?)\s+na\s+(.+)$/iuD', $line, $m) === 1) {
+                $targetSec = self::findSectionId(self::plain($m[2]));
+                if ($targetSec !== null) {
+                    $field = str_starts_with(self::plain($m[1]), 'opis') || str_starts_with(self::plain($m[1]), 'podtytul')
+                        ? 'sub_pl'
+                        : 'heading_pl';
+                    $val = trim($m[3], " \"'„”");
+                    foreach ($c['sections'] as $i => $sec) {
+                        if ($sec['id'] === $targetSec) {
+                            $c['sections'][$i][$field] = $val;
+                            $matched = true;
+                        }
+                    }
+                    if ($matched) {
+                        continue;
+                    }
+                }
+            }
+
+            // 4. Layout & Theme presets
             if (preg_match('/\b(uklad|motyw)\b/u', $t) === 1) {
                 if (str_contains($t, 'pricing-first') || str_contains($t, 'cennik')) {
                     $c['theme']['layout'] = 'pricing-first';
@@ -457,7 +798,8 @@ final class OnitokPageDsl
                 }
             }
 
-            if (preg_match('/\b(kolor|akcent|tlo|tła)\b.*?(#[a-f0-9]{6})\b/iu', $line, $m) === 1) {
+            // 5. Colors
+            if (preg_match('/\b(kolor|akcent|tlo|tla)\b.*?(#[a-f0-9]{6})\b/iu', $line, $m) === 1) {
                 $hex = strtoupper($m[2]);
                 if (str_contains($t, 'tlo') || str_contains($t, 'tla')) {
                     $c['theme']['bg'] = $hex;
@@ -469,54 +811,29 @@ final class OnitokPageDsl
                 continue;
             }
 
-            if (preg_match('/^(?:(?:ustaw|zmień)\s+)?(tytuł|nagłówek|opis|podtytuł|cta|kontakt)(?:\s+na)?\s*[:=]?\s+(.+)$/iuD', $line, $m) === 1) {
+            // 6. Brand fields (badge, cta, secondary cta, title, lead, email, footer)
+            if (preg_match('/^(?:(?:ustaw|zmień|zmien)\s+)?(badge|etykiet[ęa]|drugi przycisk|cta2|przycisk 2|pierwszy przycisk|przycisk|cta|stopk[ęa]|footer|tytuł|tytul|nagłówek|naglowek|opis|podtytuł|podtytul|kontakt)(?:\s+na)?\s*[:=]?\s+(.+)$/iuD', $line, $m) === 1) {
                 $kind = self::plain($m[1]);
                 $val = trim($m[2], " \"'„”");
-                if ($kind === 'tytul' || $kind === 'naglowek') {
+                if (str_starts_with($kind, 'badge') || str_starts_with($kind, 'etykiet')) {
+                    $c['brand']['badge_pl'] = $val;
+                } elseif ($kind === 'drugi przycisk' || $kind === 'cta2' || $kind === 'przycisk 2') {
+                    $c['brand']['cta_secondary_pl'] = $val;
+                } elseif ($kind === 'pierwszy przycisk' || $kind === 'przycisk' || $kind === 'cta') {
+                    $c['brand']['cta_primary_pl'] = $val;
+                } elseif (str_starts_with($kind, 'stopk') || $kind === 'footer') {
+                    $c['brand']['footer_pl'] = $val;
+                } elseif ($kind === 'tytul' || $kind === 'naglowek') {
                     $c['brand']['title_pl'] = $val;
                 } elseif ($kind === 'opis' || $kind === 'podtytul') {
                     $c['brand']['lead_pl'] = $val;
-                } elseif ($kind === 'cta') {
-                    $c['brand']['cta_primary_pl'] = $val;
                 } elseif ($kind === 'kontakt') {
                     $c['brand']['contact_email'] = $val;
                 }
                 continue;
             }
 
-            if (preg_match('/\bcena\b.*?\bna\s+(.+)$/iu', $line, $m) === 1 && ($pkgId = self::findPackageId($t)) !== null) {
-                $val = trim($m[1], " \"'„”");
-                foreach ($c['packages'] as $i => $pkg) {
-                    if ($pkg['id'] === $pkgId) {
-                        $c['packages'][$i]['price'] = $val;
-                        $matched = true;
-                    }
-                }
-                if ($matched) {
-                    continue;
-                }
-            }
-
-            if (preg_match('/\b(wyroznij|polecan[ay])\b/u', $t) === 1 && ($pkgId = self::findPackageId($t)) !== null) {
-                foreach ($c['packages'] as $i => $pkg) {
-                    $c['packages'][$i]['featured'] = ($pkg['id'] === $pkgId);
-                }
-                continue;
-            }
-
-            if (preg_match('/\bpakiet\b/u', $t) === 1 && ($pkgId = self::findPackageId($t)) !== null) {
-                $enable = preg_match('/\b(pokaz|wlacz|przywroc)\b/u', $t) === 1;
-                $disable = preg_match('/\b(ukryj|wylacz|usun)\b/u', $t) === 1;
-                if ($enable || $disable) {
-                    foreach ($c['packages'] as $i => $pkg) {
-                        if ($pkg['id'] === $pkgId) {
-                            $c['packages'][$i]['enabled'] = $enable;
-                        }
-                    }
-                    continue;
-                }
-            }
-
+            // 7. Section ordering & visibility
             if (preg_match('/\b(przed|po)\b/u', $t, $relM) === 1 && preg_match('/\b(przenies|ustaw)\b/u', $t) === 1) {
                 $parts = preg_split('/\b(przed|po)\b/u', $t, 2);
                 if (is_array($parts) && count($parts) === 2) {
@@ -548,10 +865,10 @@ final class OnitokPageDsl
                         }
                     }
                 }
-                if (preg_match('/\b(poczatek|gore|gora|pierwsz)/u', $t) === 1) {
+                if (preg_match('/\b(poczatek|gore|gora|pierwsz)\b/u', $t) === 1) {
                     $c = $secId === 'hero' ? $c : self::moveSectionAfter($c, $secId, 'hero');
                     $matched = true;
-                } elseif (preg_match('/\b(koniec|dol|ostatni)/u', $t) === 1) {
+                } elseif (preg_match('/\b(koniec|dol|ostatni)\b/u', $t) === 1) {
                     $c = self::moveSectionEnd($c, $secId);
                     $matched = true;
                 }
@@ -565,7 +882,7 @@ final class OnitokPageDsl
 
         self::validate($c, (int)$current['revision']);
         $changes = [];
-        foreach (['brand' => 'Treść marki', 'theme' => 'Motyw i układ', 'sections' => 'Sekcje i kolejność', 'packages' => 'Pakiety i ceny'] as $k => $label) {
+        foreach (['brand' => 'Treść marki', 'theme' => 'Motyw i układ', 'menu' => 'Menu nawigacji', 'sections' => 'Sekcje i nagłówki', 'packages' => 'Pakiety i ceny'] as $k => $label) {
             if (self::json($current[$k]) !== self::json($c[$k])) {
                 $changes[] = $label . ' → zaktualizowano';
             }

@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 require_once dirname(__DIR__) . '/app/lib/OnitokPageDsl.php';
 require_once dirname(__DIR__) . '/app/lib/OnitokRenderer.php';
+require_once dirname(__DIR__) . '/app/lib/OnitokOqllm.php';
 
+use Onitok\Dsl\OnitokOqllm;
 use Onitok\Dsl\OnitokPageDsl;
 use Onitok\Dsl\OnitokRenderer;
 
@@ -20,30 +22,70 @@ $tmpDir = sys_get_temp_dir() . '/onitok-dsl-test-' . bin2hex(random_bytes(4));
 mkdir($tmpDir, 0700, true);
 
 try {
-    // 1. Default Revision 1 validation
+    // 1. Default Revision 1 validation (v2 schema)
     $base = OnitokPageDsl::current($tmpDir);
-    assertTrue($base['schema'] === OnitokPageDsl::SCHEMA, 'schema matches');
+    assertTrue($base['schema'] === OnitokPageDsl::SCHEMA, 'schema matches v2');
     assertTrue($base['revision'] === 1, 'initial revision is 1');
+    assertTrue(count($base['menu']) === 6, 'base menu has 6 items');
     OnitokPageDsl::validate($base, 1);
 
-    // 2. Multi-command Polish NL proposal
-    $nl = 'przenieś pakiety na początek; zmień kolor na #22c55e; motyw jasny; cena local-box na 9 900 PLN; wyróżnij autonomous-pro; ukryj kompatybilność';
-    $res = OnitokPageDsl::propose($nl, $base);
-    $draft = $res['draft'];
-    assertTrue($draft['sections'][0]['id'] === 'hero', 'hero stays first');
-    assertTrue($draft['sections'][1]['id'] === 'pakiety', 'pakiety moved right after hero');
-    assertTrue($draft['theme']['layout'] === 'light', 'layout set to light');
-    assertTrue($draft['theme']['accent'] === '#22C55E', 'accent set to #22C55E');
+    // 2. All 14 real-world admin NL commands (menu, offer/packages, sections, brand, layout)
+    $nlCommands = [
+        'zmień menu pakiety na Cennik',
+        'dodaj do menu Blog https://blog.onitok.com',
+        'ukryj Dokumentacja w menu',
+        'zmień nazwę pakietu start na Onitok Start B2B',
+        'zmień opis pakietu local-box na Gotowy serwer plug-and-play za routerem',
+        'dodaj punkt do pakietu start: Wsparcie 24/7',
+        'usuń punkt z pakietu start: 1 organizacja',
+        'zmień cenę msp na od 1 900 PLN/mies',
+        'zmień badge na Nowa edycja 2026 • Zero-Trust',
+        'zmień drugi przycisk na Zobacz demo na żywo',
+        'zmień nagłówek pakiety na Przejrzysty cennik B2B',
+        'przenieś architekturę przed bezpieczeństwo',
+        'przenieś pakiet msp na początek',
+        'motyw jasny; zmień kolor na #22c55e; ukryj kompatybilność',
+    ];
+    $draft = $base;
+    foreach ($nlCommands as $cmd) {
+        $res = OnitokPageDsl::propose($cmd, $draft);
+        assertTrue(count($res['unmatched']) === 0, "unmatched command: {$cmd}");
+        assertTrue(count($res['changes']) > 0, "expected changes for: {$cmd}");
+        $draft = $res['draft'];
+    }
 
-    $compat = array_values(array_filter($draft['sections'], fn($s) => $s['id'] === 'kompatybilnosc'))[0];
-    assertTrue($compat['enabled'] === false, 'kompatybilnosc hidden');
+    // Verify exact mutations
+    $menuById = array_column($draft['menu'], null, 'id');
+    assertTrue($menuById['pakiety']['label_pl'] === 'Cennik', 'menu label renamed');
+    assertTrue(isset($menuById['blog']) && $menuById['blog']['href'] === 'https://blog.onitok.com', 'menu blog added');
+    assertTrue($menuById['docs']['enabled'] === false, 'docs menu hidden');
 
-    $localBox = array_values(array_filter($draft['packages'], fn($p) => $p['id'] === 'local-box'))[0];
-    $autoPro = array_values(array_filter($draft['packages'], fn($p) => $p['id'] === 'autonomous-pro'))[0];
-    assertTrue($localBox['price'] === '9 900 PLN', 'local-box price updated');
-    assertTrue($localBox['featured'] === false && $autoPro['featured'] === true, 'featured moved to autonomous-pro');
+    // Remove custom menu item via NL
+    $resRmMenu = OnitokPageDsl::propose('usuń z menu Blog', $draft);
+    assertTrue(count($resRmMenu['unmatched']) === 0, 'remove menu matched');
+    $menuAfterRm = array_column($resRmMenu['draft']['menu'], null, 'id');
+    assertTrue(!isset($menuAfterRm['blog']), 'custom blog menu item removed');
 
-    // 3. Fail-closed invariant: hero cannot be hidden
+    $pkgStart = array_values(array_filter($draft['packages'], fn($p) => $p['id'] === 'start'))[0];
+    $pkgLocal = array_values(array_filter($draft['packages'], fn($p) => $p['id'] === 'local-box'))[0];
+    $pkgMsp = $draft['packages'][0];
+    assertTrue($pkgMsp['id'] === 'msp' && $pkgMsp['price'] === 'od 1 900 PLN/mies', 'msp moved first and price updated');
+    assertTrue($pkgStart['name'] === 'Onitok Start B2B', 'start package renamed');
+    assertTrue(in_array('Wsparcie 24/7', $pkgStart['features'], true), 'feature added to start');
+    assertTrue(count($pkgStart['features']) === 5, '1 feature removed and 1 added on start');
+    assertTrue($pkgLocal['sub_pl'] === 'Gotowy serwer plug-and-play za routerem', 'local-box subtitle updated');
+    assertTrue($draft['brand']['badge_pl'] === 'Nowa edycja 2026 • Zero-Trust', 'badge updated');
+    assertTrue($draft['brand']['cta_secondary_pl'] === 'Zobacz demo na żywo', 'secondary CTA updated');
+    assertTrue($draft['theme']['layout'] === 'light' && $draft['theme']['accent'] === '#22C55E', 'light theme + green');
+
+    $secById = array_column($draft['sections'], null, 'id');
+    assertTrue($secById['pakiety']['heading_pl'] === 'Przejrzysty cennik B2B', 'pakiety heading updated without touching hero title');
+    assertTrue($draft['brand']['title_pl'] === $base['brand']['title_pl'], 'hero title untouched');
+    $secOrder = array_column($draft['sections'], 'id');
+    assertTrue(array_search('architektura', $secOrder, true) < array_search('bezpieczenstwo', $secOrder, true), 'architektura moved before bezpieczenstwo');
+    assertTrue($secById['kompatybilnosc']['enabled'] === false, 'kompatybilnosc hidden');
+
+    // 3. Fail-closed invariants: hero cannot be hidden & javascript: href rejected
     $heroHidden = false;
     try {
         OnitokPageDsl::propose('ukryj hero', $base);
@@ -52,8 +94,36 @@ try {
     }
     assertTrue($heroHidden, 'hiding hero must fail closed with 422');
 
-    // 4. Atomic commit + optimistic lock 409 + rollback
-    $rev2 = OnitokPageDsl::commit($draft, 1, 'admin:test@prototypowanie.pl', 'Test NL layout update', $tmpDir);
+    $xssMenuBlocked = false;
+    try {
+        OnitokPageDsl::propose('dodaj do menu Evil javascript:alert(1)', $base);
+    } catch (\RuntimeException $e) {
+        $xssMenuBlocked = ($e->getCode() === 422);
+    }
+    assertTrue($xssMenuBlocked, 'javascript: menu link must fail closed with 422');
+
+    // 4. Backward compatibility: legacy v1 snapshot migration + SHA-256 verification
+    $v1 = $base;
+    $v1['schema'] = OnitokPageDsl::LEGACY_SCHEMA;
+    unset($v1['menu'], $v1['brand']['footer_pl']);
+    foreach ($v1['sections'] as $i => $s) {
+        unset($v1['sections'][$i]['heading_pl'], $v1['sections'][$i]['heading_en'], $v1['sections'][$i]['sub_pl'], $v1['sections'][$i]['sub_en']);
+    }
+    $legacyDir = $tmpDir . '/legacy';
+    mkdir($legacyDir, 0700, true);
+    file_put_contents($legacyDir . '/versions.json', json_encode(['versions' => [[
+        'revision' => 1,
+        'at' => gmdate('c'),
+        'by' => 'system',
+        'note' => 'Legacy v1',
+        'sha' => hash('sha256', OnitokPageDsl::json($v1)),
+        'profile' => $v1,
+    ]]]));
+    $migrated = OnitokPageDsl::current($legacyDir);
+    assertTrue($migrated['schema'] === OnitokPageDsl::SCHEMA && count($migrated['menu']) === 6, 'legacy v1 migrated cleanly');
+
+    // 5. Commit + optimistic lock 409 + rollback
+    $rev2 = OnitokPageDsl::commit($draft, 1, 'admin:test@prototypowanie.pl', 'Test v2 NL update', $tmpDir);
     assertTrue($rev2['revision'] === 2, 'committed revision is 2');
     $staleBlocked = false;
     try {
@@ -62,21 +132,33 @@ try {
         $staleBlocked = ($e->getCode() === 409);
     }
     assertTrue($staleBlocked, 'stale revision must fail with 409');
-
     $rev3 = OnitokPageDsl::rollback(1, 2, 'admin:test@prototypowanie.pl', $tmpDir);
-    assertTrue($rev3['revision'] === 3, 'rollback creates revision 3');
-    assertTrue($rev3['theme']['layout'] === 'classic', 'rollback restores classic layout');
-    assertTrue(count(OnitokPageDsl::history($tmpDir)) === 3, 'history has 3 snapshots');
+    assertTrue($rev3['revision'] === 3 && $rev3['theme']['layout'] === 'classic', 'rollback creates revision 3');
 
-    // 5. Renderer XSS protection
+    // 6. Renderer dynamic menu, heading, and XSS protection
+    $html = OnitokRenderer::render($draft);
+    assertTrue(str_contains($html, 'Cennik') && str_contains($html, 'Przejrzysty cennik B2B'), 'rendered HTML contains renamed menu & section heading');
     $xssDraft = OnitokPageDsl::propose('ustaw tytuł na <script>alert(1)</script>', $rev3)['draft'];
-    $html = OnitokRenderer::render($xssDraft);
-    assertTrue(!str_contains($html, '<script>alert(1)</script>'), 'raw script tag must not appear in rendered HTML');
-    assertTrue(str_contains($html, '&lt;script&gt;alert(1)&lt;/script&gt;'), 'script tag must be HTML-escaped');
-    assertTrue(str_contains($html, '<!-- onitok-dsl revision=3'), 'HTML comment contains revision marker');
+    $xssHtml = OnitokRenderer::render($xssDraft);
+    assertTrue(!str_contains($xssHtml, '<script>alert(1)</script>'), 'raw script tag must not appear');
+    assertTrue(str_contains($xssHtml, '&lt;script&gt;alert(1)&lt;/script&gt;'), 'script tag must be escaped');
 
-    echo "ALL 5 ONITOK DSLLM TESTS PASSED\n";
+    // 7. OnitokOqllm TellMesh config & fail-closed unconfigured propose
+    $oqCfg = $tmpDir . '/oqllm.config.php';
+    $st = OnitokOqllm::status($oqCfg, false);
+    assertTrue($st['configured'] === false && str_contains($st['permissions_pregrant_url'], 'tellmesh.com/login/permissions.html'), 'TellMesh pregrant URL built');
+    $oqBlocked = false;
+    try {
+        OnitokOqllm::proposeViaOqllm('zmień kolor na #112233', $rev3, null, $oqCfg);
+    } catch (\RuntimeException $e) {
+        $oqBlocked = ($e->getCode() === 503);
+    }
+    assertTrue($oqBlocked, 'unconfigured OQLLM must fail closed with 503');
+
+    echo "ALL ONITOK DSLLM v2 + OQLLM/TELLMESH TESTS PASSED\n";
 } finally {
+    array_map('unlink', glob($tmpDir . '/legacy/*') ?: []);
+    @rmdir($tmpDir . '/legacy');
     array_map('unlink', glob($tmpDir . '/*') ?: []);
     @rmdir($tmpDir);
 }

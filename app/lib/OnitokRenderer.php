@@ -5,8 +5,9 @@ declare(strict_types=1);
 namespace Onitok\Dsl;
 
 /**
- * Deterministic HTML renderer for validated dsllm.onitok-page/1 profiles.
- * Every text field is escaped with htmlspecialchars(); layout and section order are driven by DSL.
+ * Deterministic HTML renderer for validated dsllm.onitok-page/2 profiles.
+ * Every text field and URL is escaped with htmlspecialchars(); menu, layout, headings,
+ * section order, and packages are driven by DSL.
  */
 final class OnitokRenderer
 {
@@ -17,6 +18,7 @@ final class OnitokRenderer
 
     public static function render(array $cfg): string
     {
+        $cfg = OnitokPageDsl::migrate($cfg);
         $b = $cfg['brand'];
         $t = $cfg['theme'];
         $layout = (string)$t['layout'];
@@ -32,13 +34,10 @@ final class OnitokRenderer
         $rev = (int)$cfg['revision'];
         $sha = substr(hash('sha256', OnitokPageDsl::json($cfg)), 0, 12);
 
-        $secHtml = [];
-        $secHtml['hero'] = self::renderHero($b, $layout);
-        $secHtml['bezpieczenstwo'] = self::renderSecurity();
-        $secHtml['architektura'] = self::renderArchitecture();
-        $secHtml['pakiety'] = self::renderPackages($cfg['packages'], $b['contact_email']);
-        $secHtml['kompatybilnosc'] = self::renderCompatibility();
-        $secHtml['kontakt'] = self::renderContact($b['contact_email']);
+        $secById = [];
+        foreach ($cfg['sections'] as $sec) {
+            $secById[(string)$sec['id']] = $sec;
+        }
 
         $bodySections = '';
         foreach ($cfg['sections'] as $sec) {
@@ -46,24 +45,39 @@ final class OnitokRenderer
                 continue;
             }
             $id = (string)$sec['id'];
-            if (isset($secHtml[$id])) {
-                $bodySections .= $secHtml[$id] . "\n";
-            }
+            $bodySections .= match ($id) {
+                'hero' => self::renderHero($b),
+                'bezpieczenstwo' => self::renderSecurity($sec),
+                'architektura' => self::renderArchitecture($sec),
+                'pakiety' => self::renderPackages($sec, $cfg['packages'], (string)$b['contact_email']),
+                'kompatybilnosc' => self::renderCompatibility($sec),
+                'kontakt' => self::renderContact($sec, (string)$b['contact_email']),
+                default => '',
+            } . "\n";
         }
 
         $navLinks = '';
-        foreach ($cfg['sections'] as $sec) {
-            if (!($sec['enabled'] ?? false) || $sec['id'] === 'hero') {
+        foreach ($cfg['menu'] as $item) {
+            if (!($item['enabled'] ?? false)) {
                 continue;
             }
-            $id = self::h((string)$sec['id']);
-            $lPl = self::h((string)$sec['label_pl']);
-            $lEn = self::h((string)$sec['label_en']);
-            $navLinks .= "<a class=\"hide-sm\" href=\"#{$id}\"><span data-lang=\"pl\">{$lPl}</span><span data-lang=\"en\">{$lEn}</span></a>\n        ";
+            $href = (string)$item['href'];
+            if (str_starts_with($href, '#')) {
+                $targetId = substr($href, 1);
+                if (isset($secById[$targetId]) && !($secById[$targetId]['enabled'] ?? false)) {
+                    continue;
+                }
+            }
+            $lPl = self::h((string)$item['label_pl']);
+            $lEn = self::h((string)$item['label_en']);
+            $safeHref = self::h($href);
+            $ext = !empty($item['external']) ? ' target="_blank" rel="noopener"' : '';
+            $navLinks .= "<a class=\"hide-sm\" href=\"{$safeHref}\"{$ext}><span data-lang=\"pl\">{$lPl}</span><span data-lang=\"en\">{$lEn}</span></a>\n        ";
         }
 
         $brandName = self::h((string)$b['name']);
         $email = self::h((string)$b['contact_email']);
+        $footerPl = self::h((string)$b['footer_pl']);
         $compactPad = $layout === 'compact' ? '40px 0' : '64px 0';
         $heroBg = $isLight
             ? 'linear-gradient(180deg, #e0f2fe 0%, #f8fafc 45%)'
@@ -103,31 +117,15 @@ final class OnitokRenderer
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
     .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
-    header {
-      position: sticky; top: 0; z-index: 50;
-      background: {$bgCard};
-      border-bottom: 1px solid var(--border);
-    }
+    header { position: sticky; top: 0; z-index: 50; background: {$bgCard}; border-bottom: 1px solid var(--border); }
     .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; color: var(--text); }
-    .brand-dot {
-      width: 12px; height: 12px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 0 14px var(--accent);
-    }
+    .brand-dot { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 0 14px var(--accent); }
     .nav-links { display: flex; align-items: center; gap: 20px; font-size: 0.94rem; }
     .nav-links a { color: var(--muted); }
     .nav-links a:hover { color: var(--text); text-decoration: none; }
-    .lang-btn {
-      background: var(--bg-card); color: var(--text);
-      border: 1px solid var(--border); border-radius: 8px;
-      padding: 6px 11px; font-size: 0.84rem; font-weight: 600; cursor: pointer;
-    }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 13px 22px; border-radius: 10px; font-weight: 600; font-size: 0.96rem;
-      cursor: pointer; border: 1px solid transparent;
-    }
+    .lang-btn { background: var(--bg-card); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 11px; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 22px; border-radius: 10px; font-weight: 600; font-size: 0.96rem; cursor: pointer; border: 1px solid transparent; }
     .btn-primary { background: linear-gradient(135deg, var(--accent), #2563eb); color: #fff; }
     .btn-primary:hover { text-decoration: none; opacity: 0.94; }
     .btn-ghost { background: var(--bg-card); color: var(--text); border-color: var(--border); }
@@ -135,17 +133,8 @@ final class OnitokRenderer
     .hero { padding: 78px 0 58px; text-align: center; }
     body.layout-split-hero .hero { text-align: left; }
     body.layout-split-hero .hero-cta, body.layout-split-hero .trust-strip { justify-content: flex-start; }
-    .badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 14px; border-radius: 999px;
-      border: 1px solid var(--accent-2); color: var(--accent-2);
-      font-size: 0.85rem; font-weight: 600; margin-bottom: 22px;
-    }
-    h1 {
-      font-size: clamp(2.1rem, 4.5vw, 3.4rem);
-      line-height: 1.12; letter-spacing: -0.03em; font-weight: 800;
-      max-width: 900px; margin: 0 auto 20px;
-    }
+    .badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--accent-2); color: var(--accent-2); font-size: 0.85rem; font-weight: 600; margin-bottom: 22px; }
+    h1 { font-size: clamp(2.1rem, 4.5vw, 3.4rem); line-height: 1.12; letter-spacing: -0.03em; font-weight: 800; max-width: 900px; margin: 0 auto 20px; }
     body.layout-split-hero h1, body.layout-split-hero .hero p.lead { margin-left: 0; }
     .hero p.lead { font-size: clamp(1.02rem, 1.8vw, 1.18rem); color: var(--muted); max-width: 740px; margin: 0 auto 30px; }
     .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-bottom: 36px; }
@@ -204,8 +193,7 @@ final class OnitokRenderer
         <span>{$brandName}</span>
       </a>
       <nav class="nav-links">
-        {$navLinks}<a class="hide-sm" href="https://docs.onitok.com/" target="_blank" rel="noopener"><span data-lang="pl">Dokumentacja</span><span data-lang="en">Docs</span></a>
-        <button id="langToggle" class="lang-btn" type="button" aria-label="Switch language">EN</button>
+        {$navLinks}<button id="langToggle" class="lang-btn" type="button" aria-label="Switch language">EN</button>
       </nav>
     </div>
   </header>
@@ -216,7 +204,7 @@ final class OnitokRenderer
 
   <footer>
     <div class="wrap foot-row">
-      <div><strong>onitok.com</strong> &mdash; Zero-Trust Identity, Vault &amp; MCP Auth Appliance &bull; rev #{$rev}</div>
+      <div><strong>{$footerPl}</strong> &bull; rev #{$rev}</div>
       <div>
         <a href="https://docs.onitok.com/" target="_blank" rel="noopener">Dokumentacja</a> &bull;
         <a href="/legal/terms.html">Regulamin</a> &bull;
@@ -245,7 +233,7 @@ final class OnitokRenderer
 HTML;
     }
 
-    private static function renderHero(array $b, string $layout): string
+    private static function renderHero(array $b): string
     {
         $badgePl = self::h((string)$b['badge_pl']);
         $badgeEn = self::h((string)$b['badge_en']);
@@ -283,17 +271,21 @@ HTML;
 HTML;
     }
 
-    private static function renderSecurity(): string
+    private static function renderSecurity(array $sec): string
     {
-        return <<<'HTML'
+        $hPl = self::h((string)$sec['heading_pl']);
+        $hEn = self::h((string)$sec['heading_en']);
+        $sPl = self::h((string)$sec['sub_pl']);
+        $sEn = self::h((string)$sec['sub_en']);
+        return <<<HTML
     <section id="bezpieczenstwo">
       <div class="wrap">
         <div class="sec-head">
           <div class="sec-kicker"><span data-lang="pl">Dlaczego działy IT wybierają Onitok</span><span data-lang="en">Why IT &amp; Security approve Onitok</span></div>
-          <h2 data-lang="pl">Koniec z hasłami w promptach i wtyczkach przeglądarkowych</h2>
-          <h2 data-lang="en">No more passwords in prompts or browser extensions</h2>
-          <p data-lang="pl">Trzy bariery, które blokują wdrożenie agentów AI w firmach — rozwiązane od ręki jednym urządzeniem lub stosem Docker.</p>
-          <p data-lang="en">Three blockers stopping enterprise AI adoption — solved out of the box with a single appliance or Docker stack.</p>
+          <h2 data-lang="pl">{$hPl}</h2>
+          <h2 data-lang="en">{$hEn}</h2>
+          <p data-lang="pl">{$sPl}</p>
+          <p data-lang="en">{$sEn}</p>
         </div>
         <div class="grid-3">
           <div class="card">
@@ -317,17 +309,21 @@ HTML;
 HTML;
     }
 
-    private static function renderArchitecture(): string
+    private static function renderArchitecture(array $sec): string
     {
-        return <<<'HTML'
+        $hPl = self::h((string)$sec['heading_pl']);
+        $hEn = self::h((string)$sec['heading_en']);
+        $sPl = self::h((string)$sec['sub_pl']);
+        $sEn = self::h((string)$sec['sub_en']);
+        return <<<HTML
     <section id="architektura">
       <div class="wrap">
         <div class="sec-head">
           <div class="sec-kicker"><span data-lang="pl">Architektura wdrożenia</span><span data-lang="en">Deployment Architecture</span></div>
-          <h2 data-lang="pl">Jedno pudełko w LAN. Pełna izolacja sieci wewnętrznej.</h2>
-          <h2 data-lang="en">One box on your LAN. Fully isolated internal plane.</h2>
-          <p data-lang="pl">Tylko brama TLS (Caddy) rozmawia z siecią biurową. Bazy tożsamości, sejf sekretów i brama MCP działają w odciętej sieci wewnętrznej.</p>
-          <p data-lang="en">Only the TLS ingress (Caddy) touches your office LAN. Identity, secret vault, and MCP gate run on an isolated internal network.</p>
+          <h2 data-lang="pl">{$hPl}</h2>
+          <h2 data-lang="en">{$hEn}</h2>
+          <p data-lang="pl">{$sPl}</p>
+          <p data-lang="en">{$sEn}</p>
         </div>
         <div class="arch-box">
 <pre class="arch-pre">[Internet]
@@ -355,8 +351,12 @@ HTML;
 HTML;
     }
 
-    private static function renderPackages(array $packages, string $contactEmail): string
+    private static function renderPackages(array $sec, array $packages, string $contactEmail): string
     {
+        $hPl = self::h((string)$sec['heading_pl']);
+        $hEn = self::h((string)$sec['heading_en']);
+        $sPl = self::h((string)$sec['sub_pl']);
+        $sEn = self::h((string)$sec['sub_en']);
         $cards = '';
         $safeEmail = self::h($contactEmail);
         foreach ($packages as $pkg) {
@@ -400,10 +400,10 @@ HTML;
       <div class="wrap">
         <div class="sec-head">
           <div class="sec-kicker"><span data-lang="pl">Oferta komercyjna B2B</span><span data-lang="en">Commercial B2B Packages</span></div>
-          <h2 data-lang="pl">Wybierz model wdrożenia dopasowany do Twojej firmy</h2>
-          <h2 data-lang="en">Choose the deployment model that fits your organization</h2>
-          <p data-lang="pl">Od szybkiego startu na własnym serwerze Docker po gotowe pudełko sprzętowe „wepnij w router” lub edycję dla grup kapitałowych i MSP.</p>
-          <p data-lang="en">From a 15-minute Docker stack on your server to a preconfigured hardware appliance or multi-tenant MSP platform.</p>
+          <h2 data-lang="pl">{$hPl}</h2>
+          <h2 data-lang="en">{$hEn}</h2>
+          <p data-lang="pl">{$sPl}</p>
+          <p data-lang="en">{$sEn}</p>
         </div>
         <div class="grid-4">
 {$cards}
@@ -413,15 +413,17 @@ HTML;
 HTML;
     }
 
-    private static function renderCompatibility(): string
+    private static function renderCompatibility(array $sec): string
     {
-        return <<<'HTML'
+        $hPl = self::h((string)$sec['heading_pl']);
+        $hEn = self::h((string)$sec['heading_en']);
+        return <<<HTML
     <section id="kompatybilnosc">
       <div class="wrap">
         <div class="sec-head">
           <div class="sec-kicker"><span data-lang="pl">Kompatybilność sieciowa</span><span data-lang="en">Network Compatibility</span></div>
-          <h2 data-lang="pl">Dopasowane do każdej sieci firmowej</h2>
-          <h2 data-lang="en">Works in every corporate network setup</h2>
+          <h2 data-lang="pl">{$hPl}</h2>
+          <h2 data-lang="en">{$hEn}</h2>
         </div>
         <div class="table-wrap">
           <table>
@@ -441,17 +443,21 @@ HTML;
 HTML;
     }
 
-    private static function renderContact(string $contactEmail): string
+    private static function renderContact(array $sec, string $contactEmail): string
     {
+        $hPl = self::h((string)$sec['heading_pl']);
+        $hEn = self::h((string)$sec['heading_en']);
+        $sPl = self::h((string)$sec['sub_pl']);
+        $sEn = self::h((string)$sec['sub_en']);
         $safeEmail = self::h($contactEmail);
         return <<<HTML
     <section id="kontakt">
       <div class="wrap">
         <div class="cta-panel">
-          <h2 data-lang="pl">Gotowy na bezpieczne agenty AI w swojej sieci?</h2>
-          <h2 data-lang="en">Ready for secure local AI agents on your network?</h2>
-          <p data-lang="pl">Napisz do nas — w 15 minut pokażemy działanie Onitok Local Box na żywo w cyfrowym bliźniaku sieci i dobierzemy wariant do Twojego routera i zespołu.</p>
-          <p data-lang="en">Get in touch — in 15 minutes we will demo Onitok Local Box live inside our network digital twin and match the right package to your infrastructure.</p>
+          <h2 data-lang="pl">{$hPl}</h2>
+          <h2 data-lang="en">{$hEn}</h2>
+          <p data-lang="pl">{$sPl}</p>
+          <p data-lang="en">{$sEn}</p>
           <div class="hero-cta" style="margin-bottom:0;">
             <a class="btn btn-primary" href="mailto:{$safeEmail}?subject=Onitok%20Local%20Box%20-%20demo%20i%20wycena">{$safeEmail}</a>
             <a class="btn btn-ghost" href="https://subactor.com" target="_blank" rel="noopener">Platforma botów: subactor.com &rarr;</a>

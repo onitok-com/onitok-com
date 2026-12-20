@@ -24,37 +24,40 @@ $email = $actor !== null ? htmlspecialchars((string)$actor['email'], ENT_QUOTES 
     :root { --bg:#0b1020; --card:#121932; --border:#25335c; --text:#eef2ff; --muted:#9aa7c7; --accent:#38bdf8; --ok:#34d399; --err:#f87171; }
     * { box-sizing:border-box; margin:0; padding:0; }
     body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
-    header { display:flex; align-items:center; justify-content:space-between; padding:14px 24px; background:var(--card); border-bottom:1px solid var(--border); gap:12px; flex-wrap:wrap; }
-    .brand { font-weight:800; font-size:1.1rem; display:flex; align-items:center; gap:10px; }
+    header { display:flex; align-items:center; justify-content:space-between; padding:12px 20px; background:var(--card); border-bottom:1px solid var(--border); gap:12px; flex-wrap:wrap; }
+    .brand { font-weight:800; font-size:1.05rem; display:flex; align-items:center; gap:10px; }
     .dot { width:10px; height:10px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--ok)); }
-    .pill { background:#172142; border:1px solid var(--border); padding:4px 10px; border-radius:999px; font-size:0.82rem; color:var(--accent); }
-    .btn { padding:9px 16px; border-radius:8px; border:1px solid var(--border); background:#172142; color:var(--text); font-weight:600; cursor:pointer; text-decoration:none; font-size:0.88rem; display:inline-flex; align-items:center; gap:6px; }
+    .pill { background:#172142; border:1px solid var(--border); padding:4px 10px; border-radius:999px; font-size:0.8rem; color:var(--accent); }
+    .btn { padding:8px 14px; border-radius:8px; border:1px solid var(--border); background:#172142; color:var(--text); font-weight:600; cursor:pointer; text-decoration:none; font-size:0.85rem; display:inline-flex; align-items:center; gap:6px; }
     .btn-primary { background:linear-gradient(135deg,var(--accent),#2563eb); border-color:transparent; color:#fff; }
     .btn-ok { background:#059669; border-color:transparent; color:#fff; }
     .btn:disabled { opacity:0.5; cursor:not-allowed; }
     .login-box { max-width:520px; margin:80px auto; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:34px; text-align:center; }
     .login-box h1 { font-size:1.5rem; margin-bottom:12px; }
     .login-box p { color:var(--muted); margin-bottom:24px; line-height:1.6; }
-    .studio { display:grid; grid-template-columns:var(--left-w, minmax(360px, 30%)) 1fr; height:calc(100vh - 61px); }
+    .studio { display:grid; grid-template-columns:var(--left-w, minmax(360px, 30%)) 1fr; height:calc(100vh - 57px); }
     .left { padding:14px 16px; overflow-y:auto; border-right:1px solid var(--border); display:flex; flex-direction:column; gap:11px; }
     .right { display:flex; flex-direction:column; background:#050814; }
     .preview-bar { padding:8px 14px; background:#0f162d; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; font-size:0.82rem; color:var(--muted); gap:10px; flex-wrap:wrap; }
     iframe { width:100%; height:100%; border:none; background:#0b1020; }
-    label { font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--accent); display:block; margin-bottom:5px; }
-    textarea, input { width:100%; background:#0b1020; color:var(--text); border:1px solid var(--border); border-radius:8px; padding:9px 10px; font-family:inherit; font-size:0.9rem; }
+    label { font-size:0.76rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--accent); display:block; margin-bottom:5px; }
+    textarea, input, select { width:100%; background:#0b1020; color:var(--text); border:1px solid var(--border); border-radius:8px; padding:8px 10px; font-family:inherit; font-size:0.88rem; }
     textarea.mono-ed { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.78rem; min-height:280px; resize:vertical; white-space:pre; overflow-x:auto; }
     .chips { display:flex; flex-wrap:wrap; gap:6px; }
-    .chip { background:#172142; border:1px solid var(--border); color:#cbd5e1; border-radius:999px; padding:5px 10px; font-size:0.76rem; cursor:pointer; }
+    .chip { background:#172142; border:1px solid var(--border); color:#cbd5e1; border-radius:999px; padding:4px 9px; font-size:0.75rem; cursor:pointer; }
     .chip:hover { border-color:var(--accent); color:#fff; }
     .row { display:flex; gap:8px; flex-wrap:wrap; }
     .actions-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
     .actions-grid .btn { width:100%; justify-content:center; padding:9px 10px; font-size:0.84rem; }
     .width-btn { padding:4px 9px; font-size:0.76rem; }
     .width-btn.active { border-color:var(--accent); color:var(--accent); }
-    .status { font-size:0.84rem; padding:8px 10px; border-radius:8px; border:1px solid var(--border); background:#0b1020; }
+    .status { font-size:0.83rem; padding:8px 10px; border-radius:8px; border:1px solid var(--border); background:#0b1020; }
     .status.ok { border-color:var(--ok); color:var(--ok); }
     .status.err { border-color:var(--err); color:var(--err); }
-    .hist-item { display:flex; justify-content:space-between; align-items:center; padding:8px 10px; border:1px solid var(--border); border-radius:8px; margin-bottom:6px; font-size:0.8rem; gap:8px; }
+    .hist-item { display:flex; justify-content:space-between; align-items:center; padding:8px 10px; border:1px solid var(--border); border-radius:8px; margin-bottom:6px; font-size:0.79rem; gap:8px; }
+    details.panel { border:1px solid var(--border); border-radius:8px; padding:9px 11px; background:#0f162d; }
+    details.panel summary { cursor:pointer; font-size:0.8rem; font-weight:700; color:var(--accent); }
+    .oq-grid { display:grid; gap:8px; margin-top:10px; }
     @media (max-width: 980px) { .studio { grid-template-columns:1fr; height:auto; } iframe { height:70vh; } }
   </style>
 </head>
@@ -79,22 +82,37 @@ $email = $actor !== null ? htmlspecialchars((string)$actor['email'], ENT_QUOTES 
 <?php if ($actor === null): ?>
   <main class="login-box">
     <h1>Dynamiczna edycja układu <code>onitok.com</code></h1>
-    <p>Zaloguj się przez <strong>PersonAuth</strong> (OIDC + PKCE S256), aby proponować zmiany układu w języku naturalnym, przeglądać różnice DSL, testować podgląd na żywo i publikować wersje z audytem SHA-256.</p>
+    <p>Zaloguj się przez <strong>PersonAuth</strong> (OIDC + PKCE S256), aby zmieniać układ, menu i ofertę w języku naturalnym oraz publikować wersje z audytem SHA-256.</p>
     <a class="btn btn-primary" href="/api.php?op=auth/login">Zaloguj przez PersonAuth</a>
   </main>
 <?php else: ?>
   <main class="studio">
     <section class="left">
+      <div class="actions-grid">
+        <div>
+          <label for="engineSelect">Silnik NL &rarr; DSL</label>
+          <select id="engineSelect">
+            <option value="rules">Reguły lokalne (0 ms)</option>
+            <option value="oqllm">OQLLM (api.oqllm.com + TellMesh)</option>
+          </select>
+        </div>
+        <div>
+          <label for="modelInput">Model OQLLM</label>
+          <input id="modelInput" list="oqllmModels" value="oqlos/system-one-router">
+          <datalist id="oqllmModels"></datalist>
+        </div>
+      </div>
+
       <div>
-        <label for="nlInput">Polecenie NL &rarr; DSL (język naturalny)</label>
-        <textarea id="nlInput" rows="3" placeholder="Np. przenieś pakiety na początek; motyw jasny; zmień kolor na #2563eb; cena local-box na 9 900 PLN"></textarea>
+        <label for="nlInput">Polecenie NL &rarr; DSL (układ, menu, oferta)</label>
+        <textarea id="nlInput" rows="3" placeholder="Np. przenieś pakiety na początek; zmień menu pakiety na Cennik; zmień cenę local-box na 9 900 PLN"></textarea>
       </div>
 
       <div class="chips">
-        <button class="chip" type="button" data-nl="przenieś pakiety na początek">Pakiety na początek</button>
-        <button class="chip" type="button" data-nl="motyw jasny; zmień kolor na #2563EB">Motyw jasny + niebieski</button>
-        <button class="chip" type="button" data-nl="układ kompaktowy; ukryj kompatybilność">Kompaktowy + ukryj tabelę</button>
-        <button class="chip" type="button" data-nl="wyróżnij pakiet autonomous-pro; cena local-box na 9 900 PLN">Wyróżnij Pro + cena</button>
+        <button class="chip" type="button" data-nl="przenieś pakiety na początek; zmień menu pakiety na Cennik">Pakiety na początek + Cennik</button>
+        <button class="chip" type="button" data-nl="dodaj do menu Blog https://blog.onitok.com; ukryj kompatybilność">Dodaj Blog do menu</button>
+        <button class="chip" type="button" data-nl="zmień cenę local-box na 9 900 PLN; wyróżnij autonomous-pro; dodaj punkt do pakietu start: Wsparcie 24/7">Zmiana ceny i funkcji</button>
+        <button class="chip" type="button" data-nl="motyw jasny; zmień kolor na #2563EB; zmień nagłówek pakiety na Przejrzysty cennik B2B">Motyw jasny + nagłówek</button>
         <button class="chip" type="button" data-nl="układ klasyczny; pokaż kompatybilność; zmień kolor na #38BDF8; wyróżnij local-box">Reset klasyczny</button>
       </div>
 
@@ -105,13 +123,39 @@ $email = $actor !== null ? htmlspecialchars((string)$actor['email'], ENT_QUOTES 
 
       <div id="statusBox" class="status">Gotowy. Wpisz polecenie po polsku lub wybierz szablon powyżej.</div>
 
+      <details class="panel">
+        <summary id="oqllmSummary">Silnik api.oqllm.com + TellMesh (status: sprawdzanie...)</summary>
+        <div class="oq-grid">
+          <div class="row">
+            <a id="tmPermLink" class="btn" href="#" target="_blank" rel="noopener">Uprawnienia TellMesh &nearr;</a>
+            <a id="tmConnLink" class="btn" href="#" target="_blank" rel="noopener">Połącz TellMesh &nearr;</a>
+          </div>
+          <div>
+            <label for="oqBaseInput">Adres OQLLM API</label>
+            <input id="oqBaseInput" type="url" value="https://api.oqllm.com">
+          </div>
+          <div>
+            <label for="oqGrantInput">TellMesh Grant (X-TellMesh-Grant: tmrcpt1...)</label>
+            <input id="oqGrantInput" type="password" placeholder="wklej nowy grant lub zostaw puste aby zachować obecny">
+          </div>
+          <div>
+            <label for="oqBearerInput">Opcjonalny token Bearer OQLLM</label>
+            <input id="oqBearerInput" type="password" placeholder="opcjonalny klucz API Bearer">
+          </div>
+          <div class="actions-grid">
+            <button id="saveOqBtn" class="btn btn-primary" type="button">Zapisz połączenie OQLLM</button>
+            <button id="clearOqBtn" class="btn" type="button">Wyczyść sekrety</button>
+          </div>
+        </div>
+      </details>
+
       <div>
         <label for="noteInput">Notatka wersji (audyt)</label>
         <input id="noteInput" type="text" value="Aktualizacja układu z NL Studio">
       </div>
 
       <div>
-        <label for="dslJson">Aktywny / Proponowany DSL JSON (<code>dsllm.onitok-page/1</code>)</label>
+        <label for="dslJson">Aktywny / Proponowany DSL JSON (<code>dsllm.onitok-page/2</code>)</label>
         <textarea id="dslJson" class="mono-ed" spellcheck="false"></textarea>
       </div>
 
@@ -141,6 +185,8 @@ $email = $actor !== null ? htmlspecialchars((string)$actor['email'], ENT_QUOTES 
       let activeCfg = null;
       let draftCfg = null;
 
+      const engineSelect = document.getElementById('engineSelect');
+      const modelInput = document.getElementById('modelInput');
       const nlInput = document.getElementById('nlInput');
       const dslJson = document.getElementById('dslJson');
       const statusBox = document.getElementById('statusBox');
@@ -150,6 +196,7 @@ $email = $actor !== null ? htmlspecialchars((string)$actor['email'], ENT_QUOTES 
       const previewLabel = document.getElementById('previewLabel');
       const historyList = document.getElementById('historyList');
       const noteInput = document.getElementById('noteInput');
+      const oqllmSummary = document.getElementById('oqllmSummary');
 
       function setStatus(msg, cls) {
         statusBox.textContent = msg;
@@ -174,6 +221,27 @@ $email = $actor !== null ? htmlspecialchars((string)$actor['email'], ENT_QUOTES 
         const p = await api('preview', { draft: cfg });
         previewFrame.srcdoc = p.html;
         previewLabel.textContent = label;
+      }
+
+      async function loadOqllmStatus() {
+        try {
+          const st = await api('oqllm/status');
+          document.getElementById('oqBaseInput').value = st.oqllm_base;
+          if (st.model) modelInput.value = st.model;
+          document.getElementById('tmPermLink').href = st.permissions_pregrant_url;
+          document.getElementById('tmConnLink').href = st.connect_url;
+          const dl = document.getElementById('oqllmModels');
+          dl.innerHTML = '';
+          for (const m of (st.available_models || [])) {
+            const opt = document.createElement('option');
+            opt.value = m;
+            dl.appendChild(opt);
+          }
+          const badge = st.configured ? 'skonfigurowany' : 'brak grantu/tokenu';
+          oqllmSummary.textContent = 'Silnik api.oqllm.com + TellMesh (' + badge + ')';
+        } catch (e) {
+          oqllmSummary.textContent = 'Silnik api.oqllm.com + TellMesh (błąd odczytu)';
+        }
       }
 
       async function loadAll() {
@@ -236,14 +304,42 @@ $email = $actor !== null ? htmlspecialchars((string)$actor['email'], ENT_QUOTES 
 
       document.getElementById('proposeBtn').addEventListener('click', async () => {
         try {
-          const res = await api('propose', { text: nlInput.value });
+          const res = await api('propose', {
+            text: nlInput.value,
+            engine: engineSelect.value,
+            model: modelInput.value,
+          });
           draftCfg = res.draft;
           dslJson.value = JSON.stringify(draftCfg, null, 2);
           applyBtn.disabled = false;
           const summary = res.changes.length ? res.changes.join(' | ') : 'Brak zmian względem obecnej wersji.';
-          const warn = res.unmatched.length ? ' (nierozpoznano: ' + res.unmatched.join('; ') + ')' : '';
-          setStatus('Propozycja gotowa: ' + summary + warn, res.changes.length ? 'ok' : '');
+          const warn = (res.unmatched && res.unmatched.length) ? ' (nierozpoznano: ' + res.unmatched.join('; ') + ')' : '';
+          const receipt = res.grant_receipt ? ' [TellMesh receipt: ' + res.grant_receipt + ']' : '';
+          setStatus('[' + res.source + '] ' + summary + warn + receipt, res.changes.length ? 'ok' : '');
           await renderPreview(draftCfg, 'PODGLĄD SZKICU (jeszcze nieopublikowany)');
+        } catch (e) { setStatus(e.message, 'err'); }
+      });
+
+      document.getElementById('saveOqBtn').addEventListener('click', async () => {
+        try {
+          await api('oqllm/config', {
+            oqllm_base: document.getElementById('oqBaseInput').value,
+            model: modelInput.value,
+            tellmesh_grant: document.getElementById('oqGrantInput').value,
+            bearer_token: document.getElementById('oqBearerInput').value,
+          });
+          document.getElementById('oqGrantInput').value = '';
+          document.getElementById('oqBearerInput').value = '';
+          await loadOqllmStatus();
+          setStatus('Zapisano konfigurację silnika api.oqllm.com + TellMesh.', 'ok');
+        } catch (e) { setStatus(e.message, 'err'); }
+      });
+
+      document.getElementById('clearOqBtn').addEventListener('click', async () => {
+        try {
+          await api('oqllm/config', { clear_secrets: true });
+          await loadOqllmStatus();
+          setStatus('Wyczyszczono zapisane sekrety OQLLM / TellMesh.', 'ok');
         } catch (e) { setStatus(e.message, 'err'); }
       });
 
@@ -270,7 +366,7 @@ $email = $actor !== null ? htmlspecialchars((string)$actor['email'], ENT_QUOTES 
         location.reload();
       });
 
-      loadAll().catch((e) => setStatus(e.message, 'err'));
+      loadAll().then(loadOqllmStatus).catch((e) => setStatus(e.message, 'err'));
     })();
   </script>
 <?php endif; ?>
