@@ -16,6 +16,10 @@
   },
   "customerPortalUrl": "https://user.onitok.com",
   "paymentPortalUrl": "https://pay.onitok.com",
+  "downloadPortalUrl": "https://get.onitok.com",
+  "downloadPortalRepository": "github:onitok-com/get",
+  "paymentChannelId": "pay-onitok-com",
+  "paymentGatewayRouterUrl": "https://api.prototypowanie.pl",
   "customerPortalRepository": "github:onitok-com/user",
   "paymentPortalRepository": "github:onitok-com/pay",
   "contactOrderChannel": "mailto:info@prototypowanie.pl?subject=Onitok%20Local%20Box%20-%20zapytanie"

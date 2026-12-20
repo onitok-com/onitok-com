@@ -193,7 +193,7 @@ final class OnitokRenderer
         <span>{$brandName}</span>
       </a>
       <nav class="nav-links">
-        {$navLinks}<a href="https://user.onitok.com/" style="color:var(--accent-2);font-weight:700;">Panel klienta</a><button id="langToggle" class="lang-btn" type="button" aria-label="Switch language">EN</button>
+        {$navLinks}<a href="https://get.onitok.com/">Pobierz (.deb)</a><a href="https://user.onitok.com/" style="color:var(--accent-2);font-weight:700;">Panel klienta</a><button id="langToggle" class="lang-btn" type="button" aria-label="Switch language">EN</button>
       </nav>
     </div>
   </header>
@@ -207,6 +207,7 @@ final class OnitokRenderer
       <div><strong>{$footerPl}</strong> &bull; rev #{$rev}</div>
       <div>
         <a href="https://docs.onitok.com/" target="_blank" rel="noopener">Dokumentacja</a> &bull;
+        <a href="https://get.onitok.com/">Pobierz (.deb)</a> &bull;
         <a href="https://user.onitok.com/">Panel klienta</a> &bull;
         <a href="https://pay.onitok.com/">Portal płatności</a> &bull;
         <a href="/legal/terms.html">Regulamin</a> &bull;
