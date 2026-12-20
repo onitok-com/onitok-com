@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Umowa powierzenia (DPA) — Onitok</title>
+  <style>body{font-family:system-ui,sans-serif;background:#0b1020;color:#eef2ff;max-width:820px;margin:0 auto;padding:48px 24px;line-height:1.7}a{color:#38bdf8}h1,h2{margin:24px 0 10px}p,li{color:#b6c2e2}.note{background:#121932;border:1px solid #25335c;border-radius:10px;padding:16px;margin:20px 0}</style>
+</head>
+<body>
+  <p><a href="/">&larr; Powrót do onitok.com</a></p>
+  <h1>Zasady powierzenia przetwarzania danych (DPA — art. 28 RODO)</h1>
+  <div class="note">W modelu <strong>On-Premise (Start / Local Box / Autonomous Pro)</strong> wszystkie dane pozostają w infrastrukturze klienta — powierzenie przetwarzania ma zastosowanie wyłącznie podczas zdalnych sesji serwisowych lub w wariancie zarządzanym Multi-Org / MSP.</div>
+  <h2>1. Środki techniczne i organizacyjne (TOM)</h2>
+  <ul>
+    <li>Izolacja warstw sieciowych (<code>corp-lan</code> vs odcięta sieć wewnętrzna <code>localbox-internal</code>).</li>
+    <li>Brak haseł w logach i promptach (dzierżawy z TTL i zakresem <code>scope://</code>).</li>
+    <li>Krótkotrwałe certyfikaty i brak stałych kluczy serwisowych w repozytoriach.</li>
+    <li>Rozliczalny ślad audytowy zgodny z <code>wellmanifest/logs</code> i <code>wellmanifest/authority-lifecycle</code>.</li>
+  </ul>
+  <h2>2. Zawarcie indywidualnego DPA</h2>
+  <p>W celu podpisania dedykowanej umowy DPA dla Twojej organizacji skontaktuj się pod adresem <a href="mailto:info@prototypowanie.pl">info@prototypowanie.pl</a>.</p>
+</body>
+</html>

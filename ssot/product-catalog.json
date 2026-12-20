@@ -1,0 +1,52 @@
+{
+  "standard": "wellmanifest/product-lifecycle",
+  "catalogId": "onitok-products-v1",
+  "version": "1.0.0",
+  "legalPolicyRef": "onitok-legal-eu-pl-v1@1.0.0",
+  "runtimeRepository": "github:onitok-com/local-box",
+  "products": [
+    {
+      "productId": "onitok-start",
+      "name": "Onitok Start (VM / Docker)",
+      "version": "0.1.0",
+      "state": "released",
+      "jurisdictions": ["PL", "EU", "EEA"],
+      "delivery": "docker-compose-bundle",
+      "maxUsers": 50,
+      "tenants": 1,
+      "pricePlnNet": 4900,
+      "annualSupportPlnNet": 2400
+    },
+    {
+      "productId": "onitok-local-box",
+      "name": "Onitok Local Box (Hardware Appliance)",
+      "version": "0.1.0",
+      "state": "released",
+      "jurisdictions": ["PL", "EU", "EEA"],
+      "delivery": "preconfigured-mini-pc",
+      "tenants": 1,
+      "pricePlnNet": 8900,
+      "includesRemoteSetupHours": 2
+    },
+    {
+      "productId": "onitok-autonomous-pro",
+      "name": "Onitok Autonomous Pro",
+      "version": "0.1.0",
+      "state": "released",
+      "jurisdictions": ["PL", "EU", "EEA"],
+      "delivery": "appliance-plus-session-service",
+      "features": ["twinerd-session-grant", "oqllm-integration", "subactor-ready"],
+      "pricePlnNet": 16900
+    },
+    {
+      "productId": "onitok-msp",
+      "name": "Onitok Multi-Org / MSP Edition",
+      "version": "0.1.0",
+      "state": "released",
+      "jurisdictions": ["PL", "EU", "EEA"],
+      "delivery": "multi-tenant-control-plus-edge-nodes",
+      "tenants": "multi",
+      "pricingModel": "custom-per-tenant"
+    }
+  ]
+}
