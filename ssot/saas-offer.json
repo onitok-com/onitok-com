@@ -14,5 +14,9 @@
     "scopeGrammar": "scope://<domain>/<organization>/<project>[/<workspace>[/<user>]]",
     "requiresAuditableReceipt": true
   },
+  "customerPortalUrl": "https://user.onitok.com",
+  "paymentPortalUrl": "https://pay.onitok.com",
+  "customerPortalRepository": "github:onitok-com/user",
+  "paymentPortalRepository": "github:onitok-com/pay",
   "contactOrderChannel": "mailto:info@prototypowanie.pl?subject=Onitok%20Local%20Box%20-%20zapytanie"
 }

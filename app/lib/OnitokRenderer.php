@@ -193,7 +193,7 @@ final class OnitokRenderer
         <span>{$brandName}</span>
       </a>
       <nav class="nav-links">
-        {$navLinks}<button id="langToggle" class="lang-btn" type="button" aria-label="Switch language">EN</button>
+        {$navLinks}<a href="https://user.onitok.com/" style="color:var(--accent-2);font-weight:700;">Panel klienta</a><button id="langToggle" class="lang-btn" type="button" aria-label="Switch language">EN</button>
       </nav>
     </div>
   </header>
@@ -207,6 +207,8 @@ final class OnitokRenderer
       <div><strong>{$footerPl}</strong> &bull; rev #{$rev}</div>
       <div>
         <a href="https://docs.onitok.com/" target="_blank" rel="noopener">Dokumentacja</a> &bull;
+        <a href="https://user.onitok.com/">Panel klienta</a> &bull;
+        <a href="https://pay.onitok.com/">Portal płatności</a> &bull;
         <a href="/legal/terms.html">Regulamin</a> &bull;
         <a href="/legal/privacy.html">Prywatność (RODO)</a> &bull;
         <a href="/legal/dpa.html">DPA</a> &bull;
@@ -374,7 +376,7 @@ HTML;
             $unit = self::h((string)$pkg['unit']);
             $ctaPl = self::h((string)$pkg['cta_pl']);
             $ctaEn = self::h((string)$pkg['cta_en']);
-            $subj = rawurlencode('Onitok ' . (string)$pkg['name'] . ' - zapytanie');
+            $orderUrl = 'https://user.onitok.com/?plan=' . rawurlencode((string)$pkg['id']);
             $lis = '';
             foreach ($pkg['features'] as $feat) {
                 $lis .= '<li>' . self::h((string)$feat) . '</li>';
@@ -389,8 +391,8 @@ HTML;
               <div class="price-val">{$price} <small>{$unit}</small></div>
               <ul class="feat-list">{$lis}</ul>
             </div>
-            <a class="{$btnCls}" href="mailto:{$safeEmail}?subject={$subj}" data-lang="pl">{$ctaPl}</a>
-            <a class="{$btnCls}" href="mailto:{$safeEmail}?subject={$subj}" data-lang="en">{$ctaEn}</a>
+            <a class="{$btnCls}" href="{$orderUrl}" data-lang="pl">{$ctaPl}</a>
+            <a class="{$btnCls}" href="{$orderUrl}" data-lang="en">{$ctaEn}</a>
           </div>
 HTML;
         }

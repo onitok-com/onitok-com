@@ -135,9 +135,10 @@ try {
     $rev3 = OnitokPageDsl::rollback(1, 2, 'admin:test@prototypowanie.pl', $tmpDir);
     assertTrue($rev3['revision'] === 3 && $rev3['theme']['layout'] === 'classic', 'rollback creates revision 3');
 
-    // 6. Renderer dynamic menu, heading, and XSS protection
+    // 6. Renderer dynamic menu, heading, customer/payment portal links, and XSS protection
     $html = OnitokRenderer::render($draft);
     assertTrue(str_contains($html, 'Cennik') && str_contains($html, 'Przejrzysty cennik B2B'), 'rendered HTML contains renamed menu & section heading');
+    assertTrue(str_contains($html, 'https://user.onitok.com/?plan=local-box') && str_contains($html, 'https://pay.onitok.com/'), 'rendered HTML wires packages to user.onitok.com and links pay.onitok.com');
     $xssDraft = OnitokPageDsl::propose('ustaw tytuł na <script>alert(1)</script>', $rev3)['draft'];
     $xssHtml = OnitokRenderer::render($xssDraft);
     assertTrue(!str_contains($xssHtml, '<script>alert(1)</script>'), 'raw script tag must not appear');
