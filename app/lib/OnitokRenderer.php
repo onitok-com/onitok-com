@@ -220,6 +220,7 @@ final class OnitokRenderer
     </div>
   </footer>
 
+  <script src="https://api.prototypowanie.pl/client/live-prices.js" data-channel="pay-onitok-com" defer></script>
   <script>
     (function () {
       var btn = document.getElementById('langToggle');
@@ -382,6 +383,7 @@ HTML;
             foreach ($pkg['features'] as $feat) {
                 $lis .= '<li>' . self::h((string)$feat) . '</li>';
             }
+            $pkgIdEsc = self::h((string)$pkg['id']);
             $cards .= <<<HTML
           <div class="{$cls}">
             {$tag}
@@ -389,7 +391,7 @@ HTML;
               <h3>{$name}</h3>
               <div class="price-sub" data-lang="pl">{$subPl}</div>
               <div class="price-sub" data-lang="en">{$subEn}</div>
-              <div class="price-val">{$price} <small>{$unit}</small></div>
+              <div class="price-val"><span data-offer-price="{$pkgIdEsc}" data-offer-format="compact">{$price}</span> <small>{$unit}</small></div>
               <ul class="feat-list">{$lis}</ul>
             </div>
             <a class="{$btnCls}" href="{$orderUrl}" data-lang="pl">{$ctaPl}</a>

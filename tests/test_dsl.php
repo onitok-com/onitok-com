@@ -156,6 +156,54 @@ try {
     }
     assertTrue($oqBlocked, 'unconfigured OQLLM must fail closed with 503');
 
+    // 8. Central live-prices.js + OnitokPageDsl::overlayLiveOffers() check
+    assertTrue(
+        str_contains($html, 'https://api.prototypowanie.pl/client/live-prices.js')
+        && str_contains($html, 'data-channel="pay-onitok-com"')
+        && str_contains($html, 'data-offer-price="start"'),
+        'rendered HTML includes live-prices.js widget and data-offer-price markers'
+    );
+    $mockDir = $tmpDir . '/mock-offers';
+    mkdir($mockDir, 0700, true);
+    file_put_contents($mockDir . '/api.php', <<<'PHP'
+<?php
+header('Content-Type: application/json');
+echo json_encode([
+    'ok' => true,
+    'channel' => [
+        'channel_id' => 'pay-onitok-com',
+        'plans' => [
+            ['id' => 'start', 'net_minor' => 555500, 'quote_only' => false, 'active' => true],
+        ],
+    ],
+]);
+PHP
+    );
+    $sock = @stream_socket_server('tcp://127.0.0.1:0');
+    assertTrue(is_resource($sock), 'allocated free port for onitok mock offers server');
+    $addr = stream_socket_get_name($sock, false);
+    fclose($sock);
+    $mockPort = (int)substr((string)$addr, strrpos((string)$addr, ':') + 1);
+    $pidM = (int)trim((string)shell_exec(sprintf('php -S 127.0.0.1:%d -t %s >/dev/null 2>&1 & echo $!', $mockPort, escapeshellarg($mockDir))));
+    try {
+        $mReady = false;
+        for ($i = 0; $i < 25; $i++) {
+            usleep(80000);
+            if (is_string(@file_get_contents("http://127.0.0.1:{$mockPort}/api.php?op=offers/channel&channel=pay-onitok-com"))) {
+                $mReady = true;
+                break;
+            }
+        }
+        assertTrue($mReady, 'mock central offers server started for onitok-com');
+        $overlaid = OnitokPageDsl::overlayLiveOffers($base, "http://127.0.0.1:{$mockPort}");
+        $overStart = array_values(array_filter($overlaid['packages'], fn($p) => $p['id'] === 'start'))[0] ?? null;
+        assertTrue($overStart !== null && $overStart['price'] === '5 555 PLN' && ($overlaid['offers_source'] ?? '') === 'api.prototypowanie.pl', 'overlayLiveOffers updates package price from central API');
+    } finally {
+        if ($pidM > 0) shell_exec("kill {$pidM} 2>/dev/null || true");
+        @unlink($mockDir . '/api.php');
+        @rmdir($mockDir);
+    }
+
     echo "ALL ONITOK DSLLM v2 + OQLLM/TELLMESH TESTS PASSED\n";
 } finally {
     array_map('unlink', glob($tmpDir . '/legacy/*') ?: []);
