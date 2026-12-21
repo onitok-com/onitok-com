@@ -17,9 +17,10 @@ try {
     if ($op === 'config') {
         $revParam = $_GET['revision'] ?? null;
         $rev = (is_string($revParam) && preg_match('/^[1-9]\d{0,6}$/', $revParam) === 1) ? (int)$revParam : null;
+        $profile = OnitokPageDsl::overlayLiveOffers(OnitokPageDsl::current(null, $rev));
         header('Content-Type: application/json; charset=utf-8');
         header('Cache-Control: no-store');
-        echo json_encode(OnitokPageDsl::current(null, $rev), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        echo json_encode($profile, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
         exit;
     }
     if ($op === 'openapi') {
@@ -30,7 +31,7 @@ try {
     }
     header('Content-Type: text/html; charset=utf-8');
     header('Cache-Control: no-cache');
-    echo OnitokRenderer::render(OnitokPageDsl::current());
+    echo OnitokRenderer::render(OnitokPageDsl::overlayLiveOffers(OnitokPageDsl::current()));
 } catch (\Throwable $e) {
     $code = $e->getCode();
     $status = (is_int($code) && $code >= 400 && $code < 600) ? $code : 500;

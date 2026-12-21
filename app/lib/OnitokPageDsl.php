@@ -982,4 +982,77 @@ final class OnitokPageDsl
             ],
         ];
     }
+
+    public static function formatCompactPln(int $netMinor, bool $quoteOnly = false): string
+    {
+        if ($quoteOnly) {
+            return 'Indywidualnie';
+        }
+        if ($netMinor % 100 === 0) {
+            return number_format((int)($netMinor / 100), 0, '.', ' ') . ' PLN';
+        }
+        return number_format($netMinor / 100, 2, ',', ' ') . ' PLN';
+    }
+
+    /**
+     * Overlay live offer prices from central api.prototypowanie.pl onto DSL packages.
+     * Falls back silently to the validated DSL snapshot when unreachable.
+     */
+    public static function overlayLiveOffers(array $cfg, ?string $apiBase = null): array
+    {
+        $base = rtrim($apiBase ?? (string)(getenv('PROTOTYPOWANIE_OFFERS_API_URL') ?: 'https://api.prototypowanie.pl'), '/');
+        if ($base === '' || getenv('ONITOK_DISABLE_LIVE_OFFERS') === '1' || !extension_loaded('curl')) {
+            return $cfg;
+        }
+        $target = $base . '/api.php?op=offers/channel&channel=pay-onitok-com';
+        $parts = parse_url($target);
+        $host = strtolower((string)($parts['host'] ?? ''));
+        $isLoop = in_array($host, ['127.0.0.1', 'localhost', '::1'], true);
+        if (!$isLoop && ($parts['scheme'] ?? '') !== 'https') {
+            return $cfg;
+        }
+        $ch = curl_init($target);
+        if ($ch === false) {
+            return $cfg;
+        }
+        curl_setopt_array($ch, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_CONNECTTIMEOUT => 1,
+            CURLOPT_TIMEOUT => 2,
+            CURLOPT_IPRESOLVE => CURL_IPRESOLVE_V4,
+            CURLOPT_PROTOCOLS => $isLoop ? (CURLPROTO_HTTP | CURLPROTO_HTTPS) : CURLPROTO_HTTPS,
+            CURLOPT_SSL_VERIFYHOST => $isLoop ? 0 : 2,
+            CURLOPT_SSL_VERIFYPEER => !$isLoop,
+            CURLOPT_HTTPHEADER => ['Accept: application/json'],
+        ]);
+        $resp = curl_exec($ch);
+        $code = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+        curl_close($ch);
+        if ($code !== 200 || !is_string($resp)) {
+            return $cfg;
+        }
+        $decoded = json_decode($resp, true);
+        $plans = is_array($decoded['channel']['plans'] ?? null) ? $decoded['channel']['plans'] : [];
+        if ($plans === []) {
+            return $cfg;
+        }
+        $byId = [];
+        foreach ($plans as $p) {
+            if (is_array($p) && !empty($p['id']) && (!array_key_exists('active', $p) || !empty($p['active']))) {
+                $byId[(string)$p['id']] = $p;
+            }
+        }
+        if ($byId === [] || !is_array($cfg['packages'] ?? null)) {
+            return $cfg;
+        }
+        foreach ($cfg['packages'] as $i => $pkg) {
+            $pid = (string)($pkg['id'] ?? '');
+            if ($pid !== '' && isset($byId[$pid])) {
+                $live = $byId[$pid];
+                $cfg['packages'][$i]['price'] = self::formatCompactPln((int)($live['net_minor'] ?? 0), !empty($live['quote_only']));
+            }
+        }
+        $cfg['offers_source'] = 'api.prototypowanie.pl';
+        return $cfg;
+    }
 }
