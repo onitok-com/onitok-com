@@ -14,7 +14,7 @@ final class OnitokPageDsl
     public const LEGACY_SCHEMA = 'dsllm.onitok-page/1';
     public const LAYOUTS = ['classic', 'compact', 'pricing-first', 'light', 'split-hero'];
     public const SECTION_IDS = ['hero', 'bezpieczenstwo', 'architektura', 'pakiety', 'kompatybilnosc', 'kontakt'];
-    public const PACKAGE_IDS = ['start', 'local-box', 'autonomous-pro', 'msp'];
+    public const PACKAGE_IDS = ['one', 'multi', 'hardware-only'];
 
     private const SECTION_STEMS = [
         'hero' => ['hero', 'naglowek', 'glown'],
@@ -26,10 +26,9 @@ final class OnitokPageDsl
     ];
 
     private const PACKAGE_ALIASES = [
-        'start' => ['start', 'vm', 'docker'],
-        'local-box' => ['local-box', 'local box', 'appliance', 'mini-pc', 'minipc'],
-        'autonomous-pro' => ['autonomous-pro', 'autonomous pro', 'pro'],
-        'msp' => ['msp', 'multi-org', 'multi org'],
+        'one' => ['one', 'onitok one', 'start', 'single', 'jedno'],
+        'multi' => ['multi', 'multi mesh', 'mesh', 'msp', 'multi-org', 'multi org'],
+        'hardware-only' => ['hardware-only', 'hardware', 'sprzet', 'urzadzenia', 'local-box', 'local box'],
     ];
 
     public static function base(): array
@@ -130,79 +129,60 @@ final class OnitokPageDsl
             ],
             'packages' => [
                 [
-                    'id' => 'start',
-                    'name' => 'Start (VM / Docker)',
-                    'sub_pl' => 'Dla firm 10–200 osób z własnym serwerem Linux / Proxmox / ESXi.',
-                    'sub_en' => 'For 10–200 person companies with an existing Linux / Proxmox / ESXi host.',
-                    'price' => '4 900 PLN',
-                    'unit' => '/ setup',
+                    'id' => 'one',
+                    'name' => 'Onitok One',
+                    'sub_pl' => 'Subskrypcja oprogramowania dla jednej organizacji — własny serwer lub urządzenia onitok.net.',
+                    'sub_en' => 'Software subscription for a single organization — self-hosted or paired with onitok.net appliances.',
+                    'price' => '199 PLN',
+                    'unit' => '/ mies.',
                     'featured' => false,
                     'enabled' => true,
-                    'cta_pl' => 'Zamów Start',
-                    'cta_en' => 'Order Start',
+                    'cta_pl' => 'Zamów One',
+                    'cta_en' => 'Order One',
                     'features' => [
+                        '1 organizacja (tenant), nielimitowani użytkownicy LAN',
                         'PersonAuth + Lockerless + SubAuth + Caddy',
-                        '1 organizacja (tenant), do 50 osób',
-                        'Integracja z firmowym SMTP (OTP)',
-                        'Konfiguracja DNS/TLS (443 lub 8443)',
-                        'Wsparcie i aktualizacje: 2 400 PLN / rok',
+                        'Obsługa urządzeń nano / pi / orin.onitok.net',
+                        'Integracja z firmowym SMTP (OTP) i DNS/TLS',
+                        'Ciągłe aktualizacje bezpieczeństwa w cenie',
                     ],
                 ],
                 [
-                    'id' => 'local-box',
-                    'name' => 'Local Box (Appliance)',
-                    'sub_pl' => 'Gotowe pudełko sprzętowe (mini-PC) — wpinasz kablem w istniejący router.',
-                    'sub_en' => 'Preconfigured mini-PC hardware — plug into your existing corporate router.',
-                    'price' => '8 900 PLN',
-                    'unit' => '/ komplet',
+                    'id' => 'multi',
+                    'name' => 'Onitok Multi Mesh',
+                    'sub_pl' => 'Dla firm wielooddziałowych, grup kapitałowych i MSP — szyfrowany mesh pomiędzy organizacjami.',
+                    'sub_en' => 'For multi-branch enterprises, holding groups, and MSPs — encrypted mesh across organizations.',
+                    'price' => '499 PLN',
+                    'unit' => '/ mies.',
                     'featured' => true,
                     'enabled' => true,
-                    'cta_pl' => 'Zamów Local Box',
-                    'cta_en' => 'Order Local Box',
+                    'cta_pl' => 'Zamów Multi Mesh',
+                    'cta_en' => 'Order Multi Mesh',
                     'features' => [
-                        'Wszystko z pakietu Start + sprzęt mini-PC',
-                        'Prekonfigurowany, zaszyfrowany dysk',
-                        '2h zdalnego wdrożenia z działem IT',
-                        'Tryb offline (.internal) lub Let’s Encrypt',
-                        'Roczne SLA i aktualizacje bezpieczeństwa',
+                        'Wiele organizacji (multi-tenant + izolacja scope://)',
+                        'Szyfrowana sieć mesh między oddziałami i klientami',
+                        'Centralne zarządzanie flotą węzłów onitok.net',
+                        'Sesje przeglądarkowe session:// + grant:// + lokalny LLM',
+                        'Priorytetowe wsparcie i SLA dla partnerów MSP',
                     ],
                 ],
                 [
-                    'id' => 'autonomous-pro',
-                    'name' => 'Autonomous Pro',
-                    'sub_pl' => 'Dla zespołów automatyzujących ERP/CRM przez lokalne agenty AI.',
-                    'sub_en' => 'For teams automating ERP/CRM workflows with local autonomous AI agents.',
-                    'price' => '16 900 PLN',
-                    'unit' => '/ wdrożenie',
+                    'id' => 'hardware-only',
+                    'name' => 'Sprzęt onitok.net',
+                    'sub_pl' => 'Zakup samych urządzeń sieciowych onitok.net bez subskrypcji (wysyłka PL 0 PLN / UE 49 PLN).',
+                    'sub_en' => 'Purchase onitok.net network appliances standalone without subscription (shipping PL 0 PLN / EU 49 PLN).',
+                    'price' => 'od 300 PLN',
+                    'unit' => '/ szt.',
                     'featured' => false,
                     'enabled' => true,
-                    'cta_pl' => 'Zapytaj o Pro',
-                    'cta_en' => 'Request Pro',
+                    'cta_pl' => 'Wybierz urządzenie',
+                    'cta_en' => 'Choose device',
                     'features' => [
-                        'Wszystko z pakietu Local Box',
-                        'Sesje przeglądarkowe session:// + grant://',
-                        'Integracja z lokalnym LLM (oqllm / GPU)',
-                        'Gotowość pod platformę botów subactor',
-                        'Audyt bezpieczeństwa i szkolenie zespołu',
-                    ],
-                ],
-                [
-                    'id' => 'msp',
-                    'name' => 'Multi-Org / MSP',
-                    'sub_pl' => 'Dla software house’ów, grup kapitałowych i integratorów IT.',
-                    'sub_en' => 'For software houses, holding groups, and managed service providers.',
-                    'price' => 'Indywidualnie',
-                    'unit' => '/ per tenant',
-                    'featured' => false,
-                    'enabled' => true,
-                    'cta_pl' => 'Porozmawiajmy',
-                    'cta_en' => 'Let’s talk',
-                    'features' => [
-                        'Izolacja wielu organizacji (tenant + scope://)',
-                        'Centralny panel zarządzania klientami',
-                        'Lekkie węzły subauth + vault u klientów',
-                        'White-label pod domenę partnera',
-                        'Dedykowane SLA i integracje CI/CD',
+                        'nano.onitok.net (ESP32) — 300 PLN netto',
+                        'pi.onitok.net (Raspberry Pi) — 900 PLN netto',
+                        'orin.onitok.net (Edge AI) — 2 900 PLN netto',
+                        'Wstępna konfiguracja plug-and-play dla sieci LAN',
+                        'Możliwość podpięcia subskrypcji One lub Multi później',
                     ],
                 ],
             ],
@@ -235,6 +215,14 @@ final class OnitokPageDsl
                     }
                 }
             }
+        }
+        if (is_array($profile['packages'] ?? null)) {
+            $ids = array_values(array_map(static fn(array $p): string => (string)($p['id'] ?? ''), array_filter($profile['packages'], 'is_array')));
+            if (!in_array('one', $ids, true) || !in_array('multi', $ids, true)) {
+                $profile['packages'] = $base['packages'];
+            }
+        } else {
+            $profile['packages'] = $base['packages'];
         }
         return $profile;
     }

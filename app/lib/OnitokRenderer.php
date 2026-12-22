@@ -410,8 +410,27 @@ HTML;
           <p data-lang="pl">{$sPl}</p>
           <p data-lang="en">{$sEn}</p>
         </div>
-        <div class="grid-4">
+        <div class="grid-3">
 {$cards}
+        </div>
+        <div class="sec-head" style="margin-top:40px;">
+          <div class="sec-kicker"><span data-lang="pl">Urządzenia sieciowe onitok.net</span><span data-lang="en">onitok.net Network Appliances</span></div>
+          <p data-lang="pl">Opcjonalny sprzęt tworzący lokalną sieć onitok.net — zamawiany osobno lub razem z subskrypcją One / Multi Mesh.</p>
+          <p data-lang="en">Optional hardware forming your local onitok.net network — ordered standalone or bundled with One / Multi Mesh.</p>
+        </div>
+        <div class="grid-3">
+          <div class="price-card">
+            <div><h3>nano.onitok.net</h3><div class="price-sub">ESP32 Edge Node &bull; ultrakompaktowy węzeł sieciowy</div><div class="price-val">300 PLN <small>netto</small></div></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;"><a class="btn btn-ghost" href="https://nano.onitok.net/">Specyfikacja</a><a class="btn btn-primary" href="https://user.onitok.com/?plan=one&amp;device=nano-onitok-net&amp;qty=1">Zamów</a></div>
+          </div>
+          <div class="price-card">
+            <div><h3>pi.onitok.net</h3><div class="price-sub">Raspberry Pi Gateway &bull; biurowa brama Zero-Trust LAN</div><div class="price-val">900 PLN <small>netto</small></div></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;"><a class="btn btn-ghost" href="https://pi.onitok.net/">Specyfikacja</a><a class="btn btn-primary" href="https://user.onitok.com/?plan=one&amp;device=pi-onitok-net&amp;qty=1">Zamów</a></div>
+          </div>
+          <div class="price-card featured">
+            <div><h3>orin.onitok.net</h3><div class="price-sub">Edge AI Appliance &bull; lokalny LLM + Multi Mesh GPU</div><div class="price-val">2 900 PLN <small>netto</small></div></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;"><a class="btn btn-ghost" href="https://orin.onitok.net/">Specyfikacja</a><a class="btn btn-primary" href="https://user.onitok.com/?plan=multi&amp;device=orin-onitok-net&amp;qty=1">Zamów</a></div>
+          </div>
         </div>
       </div>
     </section>
