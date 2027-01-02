@@ -38,7 +38,7 @@ try {
     }
     header('Content-Type: text/html; charset=utf-8');
     header('Cache-Control: no-cache');
-    header("Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://api.prototypowanie.pl https://personauth.com; frame-ancestors 'none'; base-uri 'self'");
+    header("Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://api.prototypowanie.pl; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://api.prototypowanie.pl https://personauth.com; frame-ancestors 'none'; base-uri 'self'");
     echo OnitokRenderer::render(OnitokPageDsl::overlayLiveOffers(OnitokPageDsl::current()));
 } catch (\Throwable $e) {
     $code = $e->getCode();
