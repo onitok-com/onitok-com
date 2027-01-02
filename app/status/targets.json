@@ -1,0 +1,89 @@
+{
+  "schema": "wellmanifest.status/public-portal-targets/v1",
+  "service": "onitok-com-public-status",
+  "brand": "Onitok",
+  "eyebrow": "ONITOK ECOSYSTEM",
+  "title": "Status usług Onitok.com",
+  "intro": "Publiczny widok dostępności portali onitok.com. Dostępność HTTP i zgodność publikacji są raportowane oddzielnie; brak dowodu z kontraktu nie jest uznawany za poprawne wdrożenie.",
+  "domain": "status.onitok.com",
+  "parent_domain": "onitok.com",
+  "accent_color": "#22d3c5",
+  "footer_links": [
+    { "label": "onitok.com", "url": "https://onitok.com/" },
+    { "label": "onitok.net Status", "url": "https://status.onitok.net/" },
+    { "label": "PersonAuth Status", "url": "https://status.personauth.com/" },
+    { "label": "PersonAuth", "url": "https://personauth.com/" },
+    { "label": "Subactor Status", "url": "https://status.subactor.com/" }
+  ],
+  "targets": [
+    {
+      "id": "onitok-com",
+      "repository": "onitok-com/onitok-com",
+      "label": "Onitok Portal",
+      "domain": "onitok.com",
+      "url": "https://onitok.com/",
+      "accepted_statuses": [200]
+    },
+    {
+      "id": "onitok-com-openapi",
+      "repository": "onitok-com/onitok-com",
+      "label": "Onitok OpenAPI",
+      "domain": "onitok.com",
+      "url": "https://onitok.com/?op=openapi",
+      "accepted_statuses": [200],
+      "verification": {
+        "mode": "json_subset",
+        "expected": { "openapi": "3.1.0" }
+      }
+    },
+    {
+      "id": "admin-onitok-com",
+      "repository": "onitok-com/onitok-com",
+      "label": "Admin Studio",
+      "domain": "admin.onitok.com",
+      "url": "https://admin.onitok.com/",
+      "accepted_statuses": [200]
+    },
+    {
+      "id": "user-onitok-com",
+      "repository": "onitok-com/user",
+      "label": "Panel Użytkownika",
+      "domain": "user.onitok.com",
+      "url": "https://user.onitok.com/",
+      "accepted_statuses": [200]
+    },
+    {
+      "id": "pay-onitok-com",
+      "repository": "onitok-com/pay",
+      "label": "Płatności (bramka Auth)",
+      "domain": "pay.onitok.com",
+      "url": "https://pay.onitok.com/",
+      "accepted_statuses": [200, 401]
+    },
+    {
+      "id": "get-onitok-com",
+      "repository": "onitok-com/get",
+      "label": "Pobieranie (get)",
+      "domain": "get.onitok.com",
+      "url": "https://get.onitok.com/",
+      "accepted_statuses": [200]
+    },
+    {
+      "id": "docs-onitok-com",
+      "repository": "onitok-com/docs",
+      "label": "Dokumentacja Onitok",
+      "domain": "docs.onitok.com",
+      "url": "https://docs.onitok.com/",
+      "accepted_statuses": [200]
+    },
+    {
+      "id": "status-onitok-com",
+      "repository": "onitok-com/onitok-com",
+      "label": "Status Onitok.com",
+      "domain": "status.onitok.com",
+      "url": "https://status.onitok.com/health.php",
+      "self": true,
+      "verification": { "mode": "json_subset" }
+    }
+  ]
+}
