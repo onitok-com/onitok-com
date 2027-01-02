@@ -34,11 +34,11 @@ try {
         'zmień menu pakiety na Cennik',
         'dodaj do menu Blog https://blog.onitok.com',
         'ukryj Dokumentacja w menu',
-        'zmień nazwę pakietu one na Onitok One B2B',
-        'zmień opis pakietu multi na Szyfrowana sieć mesh dla grup kapitałowych',
+        'zmień nazwę pakietu one na Local Mesh B2B',
+        'zmień opis pakietu multi na Szyfrowana sieć mesh w chmurze dla wielu lokalizacji',
         'dodaj punkt do pakietu one: Wsparcie 24/7',
-        'usuń punkt z pakietu one: 1 organizacja',
-        'zmień cenę multi na 599 PLN',
+        'usuń punkt z pakietu local-mesh: Ciągłe aktualizacje',
+        'zmień cenę cloud-mesh na 249 PLN',
         'zmień badge na Nowa edycja 2026 • Zero-Trust',
         'zmień drugi przycisk na Zobacz demo na żywo',
         'zmień nagłówek pakiety na Przejrzysty cennik B2B',
@@ -66,13 +66,13 @@ try {
     $menuAfterRm = array_column($resRmMenu['draft']['menu'], null, 'id');
     assertTrue(!isset($menuAfterRm['blog']), 'custom blog menu item removed');
 
-    $pkgOne = array_values(array_filter($draft['packages'], fn($p) => $p['id'] === 'one'))[0];
-    $pkgMulti = $draft['packages'][0];
-    assertTrue($pkgMulti['id'] === 'multi' && $pkgMulti['price'] === '599 PLN', 'multi moved first and price updated');
-    assertTrue($pkgOne['name'] === 'Onitok One B2B', 'one package renamed');
-    assertTrue(in_array('Wsparcie 24/7', $pkgOne['features'], true), 'feature added to one');
-    assertTrue(count($pkgOne['features']) === 5, '1 feature removed and 1 added on one');
-    assertTrue($pkgMulti['sub_pl'] === 'Szyfrowana sieć mesh dla grup kapitałowych', 'multi subtitle updated');
+    $pkgLocal = array_values(array_filter($draft['packages'], fn($p) => $p['id'] === 'local-mesh'))[0];
+    $pkgCloud = $draft['packages'][0];
+    assertTrue($pkgCloud['id'] === 'cloud-mesh' && $pkgCloud['price'] === '249 PLN', 'cloud-mesh (alias multi) moved first and price updated');
+    assertTrue($pkgLocal['name'] === 'Local Mesh B2B', 'local-mesh (alias one) package renamed');
+    assertTrue(in_array('Wsparcie 24/7', $pkgLocal['features'], true), 'feature added to local-mesh');
+    assertTrue(count($pkgLocal['features']) === 5, '1 feature removed and 1 added on local-mesh');
+    assertTrue($pkgCloud['sub_pl'] === 'Szyfrowana sieć mesh w chmurze dla wielu lokalizacji', 'cloud-mesh subtitle updated');
     assertTrue($draft['brand']['badge_pl'] === 'Nowa edycja 2026 • Zero-Trust', 'badge updated');
     assertTrue($draft['brand']['cta_secondary_pl'] === 'Zobacz demo na żywo', 'secondary CTA updated');
     assertTrue($draft['theme']['layout'] === 'light' && $draft['theme']['accent'] === '#22C55E', 'light theme + green');
@@ -137,7 +137,7 @@ try {
     // 6. Renderer dynamic menu, heading, customer/payment portal links, and XSS protection
     $html = OnitokRenderer::render($draft);
     assertTrue(str_contains($html, 'Cennik') && str_contains($html, 'Przejrzysty cennik B2B'), 'rendered HTML contains renamed menu & section heading');
-    assertTrue(str_contains($html, 'https://user.onitok.com/?plan=one') && str_contains($html, 'https://user.onitok.com/?plan=multi') && str_contains($html, 'https://pay.onitok.com/'), 'rendered HTML wires One/Multi to user.onitok.com and links pay.onitok.com');
+    assertTrue(str_contains($html, 'https://user.onitok.com/?plan=local-mesh') && str_contains($html, 'https://user.onitok.com/?plan=cloud-mesh') && str_contains($html, 'https://pay.onitok.com/'), 'rendered HTML wires Local Mesh / Cloud Mesh to user.onitok.com and links pay.onitok.com');
     assertTrue(str_contains($html, 'https://nano.onitok.net/') && str_contains($html, 'https://pi.onitok.net/') && str_contains($html, 'https://orin.onitok.net/'), 'rendered HTML links nano/pi/orin.onitok.net hardware pages');
     assertTrue(
         str_contains($html, 'onitok-portal-footer')
@@ -170,7 +170,7 @@ try {
     assertTrue(
         str_contains($html, 'https://api.prototypowanie.pl/client/live-prices.js')
         && str_contains($html, 'data-channel="pay-onitok-com"')
-        && str_contains($html, 'data-offer-price="one"'),
+        && str_contains($html, 'data-offer-price="local-mesh"'),
         'rendered HTML includes live-prices.js widget and data-offer-price markers'
     );
     $mockDir = $tmpDir . '/mock-offers';
@@ -183,7 +183,7 @@ echo json_encode([
     'channel' => [
         'channel_id' => 'pay-onitok-com',
         'plans' => [
-            ['id' => 'one', 'net_minor' => 24900, 'quote_only' => false, 'active' => true],
+            ['id' => 'local-mesh', 'net_minor' => 5900, 'quote_only' => false, 'active' => true],
         ],
     ],
 ]);
@@ -206,8 +206,8 @@ PHP
         }
         assertTrue($mReady, 'mock central offers server started for onitok-com');
         $overlaid = OnitokPageDsl::overlayLiveOffers($base, "http://127.0.0.1:{$mockPort}");
-        $overOne = array_values(array_filter($overlaid['packages'], fn($p) => $p['id'] === 'one'))[0] ?? null;
-        assertTrue($overOne !== null && $overOne['price'] === '249 PLN' && ($overlaid['offers_source'] ?? '') === 'api.prototypowanie.pl', 'overlayLiveOffers updates package price from central API');
+        $overLocal = array_values(array_filter($overlaid['packages'], fn($p) => $p['id'] === 'local-mesh'))[0] ?? null;
+        assertTrue($overLocal !== null && $overLocal['price'] === '59 PLN' && ($overlaid['offers_source'] ?? '') === 'api.prototypowanie.pl', 'overlayLiveOffers updates package price from central API');
     } finally {
         if ($pidM > 0) shell_exec("kill {$pidM} 2>/dev/null || true");
         @unlink($mockDir . '/api.php');

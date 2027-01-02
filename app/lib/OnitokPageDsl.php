@@ -14,7 +14,7 @@ final class OnitokPageDsl
     public const LEGACY_SCHEMA = 'dsllm.onitok-page/1';
     public const LAYOUTS = ['classic', 'compact', 'pricing-first', 'light', 'split-hero'];
     public const SECTION_IDS = ['hero', 'bezpieczenstwo', 'architektura', 'pakiety', 'kompatybilnosc', 'kontakt'];
-    public const PACKAGE_IDS = ['one', 'multi', 'hardware-only'];
+    public const PACKAGE_IDS = ['local-mesh', 'cloud-mesh'];
 
     private const SECTION_STEMS = [
         'hero' => ['hero', 'naglowek', 'glown'],
@@ -26,9 +26,8 @@ final class OnitokPageDsl
     ];
 
     private const PACKAGE_ALIASES = [
-        'one' => ['one', 'onitok one', 'start', 'single', 'jedno'],
-        'multi' => ['multi', 'multi mesh', 'mesh', 'msp', 'multi-org', 'multi org'],
-        'hardware-only' => ['hardware-only', 'hardware', 'sprzet', 'urzadzenia', 'local-box', 'local box'],
+        'local-mesh' => ['local-mesh', 'local mesh', 'local', 'one', 'onitok one', 'start', 'single', 'jedno'],
+        'cloud-mesh' => ['cloud-mesh', 'cloud mesh', 'cloud', 'multi', 'multi mesh', 'mesh', 'msp', 'multi-org', 'multi org'],
     ];
 
     public static function base(): array
@@ -129,60 +128,41 @@ final class OnitokPageDsl
             ],
             'packages' => [
                 [
-                    'id' => 'one',
-                    'name' => 'Onitok One',
-                    'sub_pl' => 'Subskrypcja oprogramowania dla jednej organizacji — własny serwer lub urządzenia onitok.net.',
-                    'sub_en' => 'Software subscription for a single organization — self-hosted or paired with onitok.net appliances.',
-                    'price' => '199 PLN',
+                    'id' => 'local-mesh',
+                    'name' => 'Local Mesh',
+                    'sub_pl' => 'Lokalna sieć mesh w infrastrukturze firmy (LAN / on-premise) — natychmiastowe pobranie i wdrożenie. Możliwość zakupu wielu licencji.',
+                    'sub_en' => 'Local mesh network inside your infrastructure (LAN / on-premise) — instant download and deployment. Multi-license purchasing supported.',
+                    'price' => '49 PLN',
                     'unit' => '/ mies.',
                     'featured' => false,
                     'enabled' => true,
-                    'cta_pl' => 'Zamów One',
-                    'cta_en' => 'Order One',
+                    'cta_pl' => 'Zamów Local Mesh',
+                    'cta_en' => 'Order Local Mesh',
                     'features' => [
-                        '1 organizacja (tenant), nielimitowani użytkownicy LAN',
+                        'Lokalna sieć mesh (LAN / on-premise) za Twoim routerem',
                         'PersonAuth + Lockerless + SubAuth + Caddy',
+                        'Możliwość zakupu wielu licencji (1–100)',
                         'Obsługa urządzeń nano / pi / orin.onitok.net',
-                        'Integracja z firmowym SMTP (OTP) i DNS/TLS',
                         'Ciągłe aktualizacje bezpieczeństwa w cenie',
                     ],
                 ],
                 [
-                    'id' => 'multi',
-                    'name' => 'Onitok Multi Mesh',
-                    'sub_pl' => 'Dla firm wielooddziałowych, grup kapitałowych i MSP — szyfrowany mesh pomiędzy organizacjami.',
-                    'sub_en' => 'For multi-branch enterprises, holding groups, and MSPs — encrypted mesh across organizations.',
-                    'price' => '499 PLN',
+                    'id' => 'cloud-mesh',
+                    'name' => 'Cloud Mesh',
+                    'sub_pl' => 'Zarządzany szyfrowany mesh w chmurze — łączenie wielu lokalizacji, organizacji i urządzeń onitok.net. Możliwość zakupu wielu licencji.',
+                    'sub_en' => 'Managed encrypted cloud mesh — connect multiple locations, organizations, and onitok.net devices. Multi-license purchasing supported.',
+                    'price' => '199 PLN',
                     'unit' => '/ mies.',
                     'featured' => true,
                     'enabled' => true,
-                    'cta_pl' => 'Zamów Multi Mesh',
-                    'cta_en' => 'Order Multi Mesh',
+                    'cta_pl' => 'Zamów Cloud Mesh',
+                    'cta_en' => 'Order Cloud Mesh',
                     'features' => [
-                        'Wiele organizacji (multi-tenant + izolacja scope://)',
-                        'Szyfrowana sieć mesh między oddziałami i klientami',
+                        'Szyfrowany mesh w chmurze między lokalizacjami i organizacjami',
+                        'Możliwość zakupu wielu licencji (1–100)',
                         'Centralne zarządzanie flotą węzłów onitok.net',
                         'Sesje przeglądarkowe session:// + grant:// + lokalny LLM',
-                        'Priorytetowe wsparcie i SLA dla partnerów MSP',
-                    ],
-                ],
-                [
-                    'id' => 'hardware-only',
-                    'name' => 'Sprzęt onitok.net',
-                    'sub_pl' => 'Zakup samych urządzeń sieciowych onitok.net bez subskrypcji (wysyłka PL 0 PLN / UE 49 PLN).',
-                    'sub_en' => 'Purchase onitok.net network appliances standalone without subscription (shipping PL 0 PLN / EU 49 PLN).',
-                    'price' => 'od 300 PLN',
-                    'unit' => '/ szt.',
-                    'featured' => false,
-                    'enabled' => true,
-                    'cta_pl' => 'Wybierz urządzenie',
-                    'cta_en' => 'Choose device',
-                    'features' => [
-                        'nano.onitok.net (ESP32) — 300 PLN netto',
-                        'pi.onitok.net (Raspberry Pi) — 900 PLN netto',
-                        'orin.onitok.net (Edge AI) — 2 900 PLN netto',
-                        'Wstępna konfiguracja plug-and-play dla sieci LAN',
-                        'Możliwość podpięcia subskrypcji One lub Multi później',
+                        'Integracja z firmowym SMTP (OTP) i izolacja scope://',
                     ],
                 ],
             ],
@@ -218,7 +198,7 @@ final class OnitokPageDsl
         }
         if (is_array($profile['packages'] ?? null)) {
             $ids = array_values(array_map(static fn(array $p): string => (string)($p['id'] ?? ''), array_filter($profile['packages'], 'is_array')));
-            if (!in_array('one', $ids, true) || !in_array('multi', $ids, true)) {
+            if (!in_array('local-mesh', $ids, true) || !in_array('cloud-mesh', $ids, true)) {
                 $profile['packages'] = $base['packages'];
             }
         } else {
