@@ -8,7 +8,7 @@
   "authLifecycleProfileRef": "wellmanifest/auth-lifecycle#otp-email",
   "authorityLifecycleRef": "wellmanifest/authority-lifecycle",
   "legalPolicyRef": "onitok-legal-eu-pl-v1@1.0.0",
-  "productCatalogRef": "onitok-products-v1@1.0.0",
+  "productCatalogRef": "onitok-products-v1@2.0.0",
   "tenantProvisioning": {
     "mode": "on-premise-or-delegated",
     "scopeGrammar": "scope://<domain>/<organization>/<project>[/<workspace>[/<user>]]",
