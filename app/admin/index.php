@@ -10,6 +10,14 @@ require_once $libDir . '/OnitokAuth.php';
 
 use Onitok\Dsl\OnitokAuth;
 
+header_remove('X-Powered-By');
+header('Strict-Transport-Security: max-age=31536000');
+header('X-Content-Type-Options: nosniff');
+header('Referrer-Policy: no-referrer');
+header('X-Frame-Options: DENY');
+header('Cache-Control: no-store');
+header("Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://onitok.com https://personauth.com; frame-src 'self' https://onitok.com; frame-ancestors 'none'; base-uri 'self'");
+
 $actor = OnitokAuth::actor();
 $csrf = OnitokAuth::csrfToken();
 $email = $actor !== null ? htmlspecialchars((string)$actor['email'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') : '';

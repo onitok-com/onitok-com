@@ -18,6 +18,12 @@ use Onitok\Dsl\OnitokRenderer;
 
 $sendJson = static function (int $status, array $payload): never {
     http_response_code($status);
+    header_remove('X-Powered-By');
+    header('Strict-Transport-Security: max-age=31536000');
+    header('X-Content-Type-Options: nosniff');
+    header('Referrer-Policy: no-referrer');
+    header('X-Frame-Options: DENY');
+    header("Content-Security-Policy: default-src 'none'; frame-ancestors 'none'");
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: no-store');
     echo json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
