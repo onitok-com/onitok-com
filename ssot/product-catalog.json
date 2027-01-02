@@ -1,7 +1,7 @@
 {
   "standard": "wellmanifest/product-lifecycle",
   "catalogId": "onitok-products-v1",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "legalPolicyRef": "onitok-legal-eu-pl-v1@1.0.0",
   "runtimeRepository": "github:onitok-com/local-box",
   "runtimeRepositories": [
@@ -12,72 +12,61 @@
   ],
   "products": [
     {
-      "productId": "one",
-      "name": "Onitok One",
-      "version": "2.0.0",
+      "productId": "local-mesh",
+      "name": "Local Mesh",
+      "version": "2.1.0",
       "state": "released",
       "jurisdictions": ["PL", "EU", "EEA"],
       "delivery": "software-subscription-self-hosted-or-appliance",
-      "tenants": 1,
-      "billingModel": "monthly-subscription",
+      "billingModel": "monthly-subscription-per-license",
+      "multiLicense": true,
+      "minLicenses": 1,
+      "maxLicenses": 100,
+      "pricePlnNet": 49,
+      "orderUrl": "https://user.onitok.com/?plan=local-mesh",
+      "runtimeRepository": "github:onitok-com/local-box"
+    },
+    {
+      "productId": "cloud-mesh",
+      "name": "Cloud Mesh",
+      "version": "2.1.0",
+      "state": "released",
+      "jurisdictions": ["PL", "EU", "EEA"],
+      "delivery": "multi-tenant-encrypted-cloud-mesh-subscription",
+      "billingModel": "monthly-subscription-per-license",
+      "multiLicense": true,
+      "minLicenses": 1,
+      "maxLicenses": 100,
       "pricePlnNet": 199,
-      "orderUrl": "https://user.onitok.com/?plan=one",
+      "features": ["multi-tenant-scope-isolation", "encrypted-cloud-mesh", "onitok-net-fleet", "multi-license", "session-and-grant-local-llm"],
+      "orderUrl": "https://user.onitok.com/?plan=cloud-mesh",
       "runtimeRepository": "github:onitok-com/local-box"
+    }
+  ],
+  "devices": [
+    {
+      "deviceId": "nano-onitok-net",
+      "name": "Onitok NANO (ESP32)",
+      "url": "https://nano.onitok.net/",
+      "pricePlnNet": 300,
+      "orderUrl": "https://user.onitok.com/?plan=local-mesh&device=nano-onitok-net&qty=1",
+      "runtimeRepository": "github:onitok-com/nano-onitok-net"
     },
     {
-      "productId": "multi",
-      "name": "Onitok Multi Mesh",
-      "version": "2.0.0",
-      "state": "released",
-      "jurisdictions": ["PL", "EU", "EEA"],
-      "delivery": "multi-tenant-encrypted-mesh-subscription",
-      "tenants": "multi",
-      "billingModel": "monthly-subscription",
-      "pricePlnNet": 499,
-      "features": ["multi-tenant-scope-isolation", "encrypted-mesh", "onitok-net-fleet", "session-and-grant-local-llm", "msp-sla"],
-      "orderUrl": "https://user.onitok.com/?plan=multi",
-      "runtimeRepository": "github:onitok-com/local-box"
+      "deviceId": "pi-onitok-net",
+      "name": "Onitok PI (Raspberry Pi)",
+      "url": "https://pi.onitok.net/",
+      "pricePlnNet": 900,
+      "orderUrl": "https://user.onitok.com/?plan=local-mesh&device=pi-onitok-net&qty=1",
+      "runtimeRepository": "github:onitok-com/pi-onitok-net"
     },
     {
-      "productId": "hardware-only",
-      "name": "Sprzęt onitok.net",
-      "version": "2.0.0",
-      "state": "released",
-      "jurisdictions": ["PL", "EU", "EEA"],
-      "delivery": "standalone-network-appliance",
-      "billingModel": "one-time-per-device",
-      "startingPricePlnNet": 300,
-      "shippingPlnNet": {
-        "PL": 0,
-        "EU": 49
-      },
-      "orderUrl": "https://user.onitok.com/?plan=hardware-only",
-      "devices": [
-        {
-          "deviceId": "nano-onitok-net",
-          "name": "Onitok NANO (ESP32)",
-          "url": "https://nano.onitok.net/",
-          "pricePlnNet": 300,
-          "orderUrl": "https://user.onitok.com/?plan=hardware-only&device=nano-onitok-net",
-          "runtimeRepository": "github:onitok-com/nano-onitok-net"
-        },
-        {
-          "deviceId": "pi-onitok-net",
-          "name": "Onitok PI (Raspberry Pi)",
-          "url": "https://pi.onitok.net/",
-          "pricePlnNet": 900,
-          "orderUrl": "https://user.onitok.com/?plan=hardware-only&device=pi-onitok-net",
-          "runtimeRepository": "github:onitok-com/pi-onitok-net"
-        },
-        {
-          "deviceId": "orin-onitok-net",
-          "name": "Onitok ORIN (Jetson Orin)",
-          "url": "https://orin.onitok.net/",
-          "pricePlnNet": 2900,
-          "orderUrl": "https://user.onitok.com/?plan=hardware-only&device=orin-onitok-net",
-          "runtimeRepository": "github:onitok-com/orin-onitok-net"
-        }
-      ]
+      "deviceId": "orin-onitok-net",
+      "name": "Onitok ORIN (Jetson Orin)",
+      "url": "https://orin.onitok.net/",
+      "pricePlnNet": 2900,
+      "orderUrl": "https://user.onitok.com/?plan=cloud-mesh&device=orin-onitok-net&qty=1",
+      "runtimeRepository": "github:onitok-com/orin-onitok-net"
     }
   ]
 }
