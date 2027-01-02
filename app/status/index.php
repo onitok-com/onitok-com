@@ -6,6 +6,7 @@ header('Referrer-Policy: no-referrer');
 header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
 header('X-Frame-Options: DENY');
 header('X-Robots-Tag: noindex, nofollow');
+header('Strict-Transport-Security: max-age=31536000');
 header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
 header_remove('X-Powered-By');
 ?><!doctype html>

@@ -1,11 +1,11 @@
 {
   "domain": "status.onitok.com",
   "file_sha256": {
-    ".htaccess": "28a38137e4bf36307b58a798fb85e8b3ba7c09a2a5420c4928bfd2d1968fc30d",
+    ".htaccess": "d8f8aa87984fd5c02f99ae7e923585a56b7f19d3e66d4c8fc95b6202ffb5347f",
     "app.js": "8a56ba416a635400c672cf291de99f7b6a3a035be9005a56bca23e70e9a3f202",
     "favicon.svg": "225051039f03ae6f35d8dd6201bcb17e7a6dd1d9805a406123d88109dfb441c2",
-    "health.php": "8c951b6ef4eb5aa271c5932cc1379e23beb996a50400af45d9d05e1be5fd9af5",
-    "index.php": "fbc5c85b2928b811d6fe1e311a40654e3d1e7616399373944d407ab9c96c1fdf",
+    "health.php": "c6f049445e9fc60aee3025353c56e88f61f87b2fbca59318be09be313cad6f25",
+    "index.php": "899b14f27a8990dff5ce9b02b01a810b8d0a39d0686e3475d65920cbe85e6394",
     "style.css": "fd5b3ef39908f105a69fb4774270e124b4c61686cdf139254893c2befb1924c8"
   },
   "release_files": [
@@ -15,7 +15,7 @@
     "index.php",
     "style.css"
   ],
-  "release_fingerprint": "7e169201b30b84fc8200329b10b7a67423e3ec6092bbbb2e772b0c531452e261",
+  "release_fingerprint": "e95a659b0676a834bda173a09c3720eebbf1b02eaa3e190f5c6a0a83e8a1d678",
   "schema": "wellmanifest.status/public-portal/v1",
   "service": "onitok-com-public-status"
 }

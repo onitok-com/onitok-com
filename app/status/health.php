@@ -5,6 +5,7 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, max-age=0');
 header('X-Content-Type-Options: nosniff');
 header('X-Robots-Tag: noindex, nofollow');
+header('Strict-Transport-Security: max-age=31536000');
 header("Content-Security-Policy: default-src 'none'; frame-ancestors 'none'");
 header_remove('X-Powered-By');
 
