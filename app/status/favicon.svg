@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+<title id="title">Onitok status</title>
+<rect width="512" height="512" rx="112" fill="#07111F"/>
+<rect x="88" y="88" width="336" height="336" rx="72" fill="none" stroke="#FFFFFF" stroke-width="24"/>
+<path d="M156 264 H212 L240 202 L278 314 L306 254 H356" fill="none" stroke="#22d3c5" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="356" cy="254" r="20" fill="#35d49a"/>
+</svg>
