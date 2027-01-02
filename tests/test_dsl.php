@@ -139,6 +139,16 @@ try {
     assertTrue(str_contains($html, 'Cennik') && str_contains($html, 'Przejrzysty cennik B2B'), 'rendered HTML contains renamed menu & section heading');
     assertTrue(str_contains($html, 'https://user.onitok.com/?plan=one') && str_contains($html, 'https://user.onitok.com/?plan=multi') && str_contains($html, 'https://pay.onitok.com/'), 'rendered HTML wires One/Multi to user.onitok.com and links pay.onitok.com');
     assertTrue(str_contains($html, 'https://nano.onitok.net/') && str_contains($html, 'https://pi.onitok.net/') && str_contains($html, 'https://orin.onitok.net/'), 'rendered HTML links nano/pi/orin.onitok.net hardware pages');
+    assertTrue(
+        str_contains($html, 'onitok-portal-footer')
+        && str_contains($html, 'portalmenu@9edbccfa3a311e5256540c6ff184ab5e3ac38edd/portalmenu.js')
+        && str_contains($html, 'data-portalmenu')
+        && str_contains($html, 'https://personauth.com/')
+        && str_contains($html, 'https://onitok.net/')
+        && str_contains($html, 'https://get.onitok.com/')
+        && str_contains($html, 'https://docs.onitok.com/'),
+        'rendered HTML includes standardized ecosystem footer and pinned PortalMenu widget'
+    );
     $xssDraft = OnitokPageDsl::propose('ustaw tytuł na <script>alert(1)</script>', $rev3)['draft'];
     $xssHtml = OnitokRenderer::render($xssDraft);
     assertTrue(!str_contains($xssHtml, '<script>alert(1)</script>'), 'raw script tag must not appear');

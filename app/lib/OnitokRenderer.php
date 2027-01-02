@@ -175,8 +175,13 @@ final class OnitokRenderer
     .ok { color: var(--accent-2); font-weight: 700; }
     .cta-panel { background: var(--bg-card-hi); border: 1px solid var(--accent); border-radius: 18px; padding: 40px 28px; text-align: center; }
     .cta-panel p { color: var(--muted); max-width: 640px; margin: 12px auto 24px; }
-    footer { border-top: 1px solid var(--border); padding: 32px 0 48px; color: var(--muted); font-size: 0.86rem; }
-    .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+    footer.onitok-portal-footer { border-top: 1px solid var(--border); padding: 28px 0 44px; color: var(--muted); font-size: 0.84rem; margin-top: 24px; }
+    .onitok-foot-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+    .onitok-foot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px 24px; }
+    .onitok-foot-group { display: flex; flex-direction: column; gap: 5px; }
+    .onitok-foot-group strong { color: var(--text); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px; }
+    .onitok-foot-group a { color: var(--muted); text-decoration: none; }
+    .onitok-foot-group a:hover { color: var(--accent); text-decoration: underline; }
     [data-lang="en"] { display: none; }
     body.en [data-lang="pl"] { display: none; }
     body.en [data-lang="en"] { display: initial; }
@@ -202,25 +207,53 @@ final class OnitokRenderer
 {$bodySections}
   </main>
 
-  <footer>
-    <div class="wrap foot-row">
-      <div><strong>{$footerPl}</strong> &bull; rev #{$rev}</div>
-      <div>
-        <a href="https://docs.onitok.com/" target="_blank" rel="noopener">Dokumentacja</a> &bull;
-        <a href="https://get.onitok.com/">Pobierz (.deb)</a> &bull;
-        <a href="https://user.onitok.com/">Panel klienta</a> &bull;
-        <a href="https://pay.onitok.com/">Portal płatności</a> &bull;
-        <a href="/legal/terms.html">Regulamin</a> &bull;
-        <a href="/legal/privacy.html">Prywatność (RODO)</a> &bull;
-        <a href="/legal/dpa.html">DPA</a> &bull;
-        <a href="/legal/sla.html">SLA</a> &bull;
-        <a href="https://admin.onitok.com/">Admin DSL</a> &bull;
-        <a href="mailto:{$email}">{$email}</a>
+  <footer class="onitok-portal-footer">
+    <div class="wrap">
+      <div class="onitok-foot-head">
+        <div><strong>{$footerPl}</strong> &bull; rev #{$rev}</div>
+        <div><a href="https://personauth.com/" target="_blank" rel="noopener">PersonAuth SSO</a> &bull; <a href="mailto:{$email}">{$email}</a></div>
+      </div>
+      <div class="onitok-foot-grid">
+        <div class="onitok-foot-group">
+          <strong>Portale onitok.com</strong>
+          <a href="https://onitok.com/">onitok.com</a>
+          <a href="https://admin.onitok.com/">admin.onitok.com</a>
+          <a href="https://user.onitok.com/">user.onitok.com</a>
+          <a href="https://pay.onitok.com/">pay.onitok.com</a>
+          <a href="https://get.onitok.com/">get.onitok.com</a>
+          <a href="https://docs.onitok.com/" target="_blank" rel="noopener">docs.onitok.com</a>
+        </div>
+        <div class="onitok-foot-group">
+          <strong>Ekosystem onitok.net</strong>
+          <a href="https://onitok.net/">onitok.net</a>
+          <a href="https://nano.onitok.net/">nano.onitok.net</a>
+          <a href="https://pi.onitok.net/">pi.onitok.net</a>
+          <a href="https://orin.onitok.net/">orin.onitok.net</a>
+          <a href="https://get.onitok.net/">get.onitok.net</a>
+          <a href="https://docs.onitok.net/">docs.onitok.net</a>
+          <a href="https://nas.onitok.net/">nas.onitok.net</a>
+        </div>
+        <div class="onitok-foot-group">
+          <strong>Infrastruktura i tożsamość</strong>
+          <a href="https://personauth.com/" target="_blank" rel="noopener">PersonAuth SSO</a>
+          <a href="https://personauth.com/api/v1/portal/menu" target="_blank" rel="noopener">Katalog portali PersonAuth</a>
+          <a href="https://github.com/semcod/portalhub" target="_blank" rel="noopener">PortalHub</a>
+          <a href="https://github.com/semcod/portalmenu" target="_blank" rel="noopener">PortalMenu</a>
+        </div>
+        <div class="onitok-foot-group">
+          <strong>Prawne i kontakt</strong>
+          <a href="https://onitok.com/legal/terms.html">Regulamin</a>
+          <a href="https://onitok.com/legal/privacy.html">RODO</a>
+          <a href="https://onitok.com/legal/dpa.html">DPA</a>
+          <a href="https://onitok.com/legal/sla.html">SLA</a>
+          <a href="mailto:{$email}">{$email}</a>
+        </div>
       </div>
     </div>
   </footer>
 
   <script src="https://api.prototypowanie.pl/client/live-prices.js" data-channel="pay-onitok-com" defer></script>
+  <script src="https://cdn.jsdelivr.net/gh/semcod/portalmenu@9edbccfa3a311e5256540c6ff184ab5e3ac38edd/portalmenu.js" data-portalmenu data-title="PortalHub • PersonAuth" defer></script>
   <script>
     (function () {
       var btn = document.getElementById('langToggle');
