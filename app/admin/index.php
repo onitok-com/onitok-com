@@ -59,6 +59,14 @@ $email = $actor !== null ? htmlspecialchars((string)$actor['email'], ENT_QUOTES 
     details.panel summary { cursor:pointer; font-size:0.8rem; font-weight:700; color:var(--accent); }
     .oq-grid { display:grid; gap:8px; margin-top:10px; }
     @media (max-width: 980px) { .studio { grid-template-columns:1fr; height:auto; } iframe { height:70vh; } }
+    footer.onitok-portal-footer { border-top:1px solid var(--border); padding:24px 20px 36px; color:var(--muted); font-size:0.84rem; background:var(--card); }
+    .onitok-foot-inner { max-width:1180px; margin:0 auto; }
+    .onitok-foot-head { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px 16px; padding-bottom:12px; border-bottom:1px solid var(--border); margin-bottom:14px; }
+    .onitok-foot-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:14px 22px; }
+    .onitok-foot-group { display:flex; flex-direction:column; gap:5px; }
+    .onitok-foot-group strong { color:var(--text); font-size:0.78rem; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:2px; }
+    .onitok-foot-group a, .onitok-foot-head a { color:var(--muted); text-decoration:none; }
+    .onitok-foot-group a:hover, .onitok-foot-head a:hover { color:var(--accent); text-decoration:underline; }
   </style>
 </head>
 <body>
@@ -370,5 +378,50 @@ $email = $actor !== null ? htmlspecialchars((string)$actor['email'], ENT_QUOTES 
     })();
   </script>
 <?php endif; ?>
+  <footer class="onitok-portal-footer">
+    <div class="onitok-foot-inner">
+      <div class="onitok-foot-head">
+        <div><strong>admin.onitok.com</strong> &bull; Studio NL &rarr; DSL (<code>dsllm.onitok-page/2</code>)</div>
+        <div><a href="https://personauth.com/" target="_blank" rel="noopener">PersonAuth SSO</a> &bull; <a href="mailto:info@prototypowanie.pl">info@prototypowanie.pl</a></div>
+      </div>
+      <div class="onitok-foot-grid">
+        <div class="onitok-foot-group">
+          <strong>Portale onitok.com</strong>
+          <a href="https://onitok.com/">onitok.com</a>
+          <a href="https://admin.onitok.com/">admin.onitok.com</a>
+          <a href="https://user.onitok.com/">user.onitok.com</a>
+          <a href="https://pay.onitok.com/">pay.onitok.com</a>
+          <a href="https://get.onitok.com/">get.onitok.com</a>
+          <a href="https://docs.onitok.com/" target="_blank" rel="noopener">docs.onitok.com</a>
+        </div>
+        <div class="onitok-foot-group">
+          <strong>Ekosystem onitok.net</strong>
+          <a href="https://onitok.net/">onitok.net</a>
+          <a href="https://nano.onitok.net/">nano.onitok.net</a>
+          <a href="https://pi.onitok.net/">pi.onitok.net</a>
+          <a href="https://orin.onitok.net/">orin.onitok.net</a>
+          <a href="https://get.onitok.net/">get.onitok.net</a>
+          <a href="https://docs.onitok.net/">docs.onitok.net</a>
+          <a href="https://nas.onitok.net/">nas.onitok.net</a>
+        </div>
+        <div class="onitok-foot-group">
+          <strong>Infrastruktura i tożsamość</strong>
+          <a href="https://personauth.com/" target="_blank" rel="noopener">PersonAuth SSO</a>
+          <a href="https://personauth.com/api/v1/portal/menu" target="_blank" rel="noopener">Katalog portali PersonAuth</a>
+          <a href="https://github.com/semcod/portalhub" target="_blank" rel="noopener">PortalHub</a>
+          <a href="https://github.com/semcod/portalmenu" target="_blank" rel="noopener">PortalMenu</a>
+        </div>
+        <div class="onitok-foot-group">
+          <strong>Prawne i kontakt</strong>
+          <a href="https://onitok.com/legal/terms.html">Regulamin</a>
+          <a href="https://onitok.com/legal/privacy.html">RODO</a>
+          <a href="https://onitok.com/legal/dpa.html">DPA</a>
+          <a href="https://onitok.com/legal/sla.html">SLA</a>
+          <a href="mailto:info@prototypowanie.pl">info@prototypowanie.pl</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/gh/semcod/portalmenu@9edbccfa3a311e5256540c6ff184ab5e3ac38edd/portalmenu.js" data-portalmenu data-title="PortalHub • PersonAuth" defer></script>
 </body>
 </html>
