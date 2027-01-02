@@ -1,52 +1,83 @@
 {
   "standard": "wellmanifest/product-lifecycle",
   "catalogId": "onitok-products-v1",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "legalPolicyRef": "onitok-legal-eu-pl-v1@1.0.0",
   "runtimeRepository": "github:onitok-com/local-box",
+  "runtimeRepositories": [
+    "github:onitok-com/local-box",
+    "github:onitok-com/nano-onitok-net",
+    "github:onitok-com/pi-onitok-net",
+    "github:onitok-com/orin-onitok-net"
+  ],
   "products": [
     {
-      "productId": "onitok-start",
-      "name": "Onitok Start (VM / Docker)",
-      "version": "0.1.0",
+      "productId": "one",
+      "name": "Onitok One",
+      "version": "2.0.0",
       "state": "released",
       "jurisdictions": ["PL", "EU", "EEA"],
-      "delivery": "docker-compose-bundle",
-      "maxUsers": 50,
+      "delivery": "software-subscription-self-hosted-or-appliance",
       "tenants": 1,
-      "pricePlnNet": 4900,
-      "annualSupportPlnNet": 2400
+      "billingModel": "monthly-subscription",
+      "pricePlnNet": 199,
+      "orderUrl": "https://user.onitok.com/?plan=one",
+      "runtimeRepository": "github:onitok-com/local-box"
     },
     {
-      "productId": "onitok-local-box",
-      "name": "Onitok Local Box (Hardware Appliance)",
-      "version": "0.1.0",
+      "productId": "multi",
+      "name": "Onitok Multi Mesh",
+      "version": "2.0.0",
       "state": "released",
       "jurisdictions": ["PL", "EU", "EEA"],
-      "delivery": "preconfigured-mini-pc",
-      "tenants": 1,
-      "pricePlnNet": 8900,
-      "includesRemoteSetupHours": 2
-    },
-    {
-      "productId": "onitok-autonomous-pro",
-      "name": "Onitok Autonomous Pro",
-      "version": "0.1.0",
-      "state": "released",
-      "jurisdictions": ["PL", "EU", "EEA"],
-      "delivery": "appliance-plus-session-service",
-      "features": ["twinerd-session-grant", "oqllm-integration", "subactor-ready"],
-      "pricePlnNet": 16900
-    },
-    {
-      "productId": "onitok-msp",
-      "name": "Onitok Multi-Org / MSP Edition",
-      "version": "0.1.0",
-      "state": "released",
-      "jurisdictions": ["PL", "EU", "EEA"],
-      "delivery": "multi-tenant-control-plus-edge-nodes",
+      "delivery": "multi-tenant-encrypted-mesh-subscription",
       "tenants": "multi",
-      "pricingModel": "custom-per-tenant"
+      "billingModel": "monthly-subscription",
+      "pricePlnNet": 499,
+      "features": ["multi-tenant-scope-isolation", "encrypted-mesh", "onitok-net-fleet", "session-and-grant-local-llm", "msp-sla"],
+      "orderUrl": "https://user.onitok.com/?plan=multi",
+      "runtimeRepository": "github:onitok-com/local-box"
+    },
+    {
+      "productId": "hardware-only",
+      "name": "Sprzęt onitok.net",
+      "version": "2.0.0",
+      "state": "released",
+      "jurisdictions": ["PL", "EU", "EEA"],
+      "delivery": "standalone-network-appliance",
+      "billingModel": "one-time-per-device",
+      "startingPricePlnNet": 300,
+      "shippingPlnNet": {
+        "PL": 0,
+        "EU": 49
+      },
+      "orderUrl": "https://user.onitok.com/?plan=hardware-only",
+      "devices": [
+        {
+          "deviceId": "nano-onitok-net",
+          "name": "Onitok NANO (ESP32)",
+          "url": "https://nano.onitok.net/",
+          "pricePlnNet": 300,
+          "orderUrl": "https://user.onitok.com/?plan=hardware-only&device=nano-onitok-net",
+          "runtimeRepository": "github:onitok-com/nano-onitok-net"
+        },
+        {
+          "deviceId": "pi-onitok-net",
+          "name": "Onitok PI (Raspberry Pi)",
+          "url": "https://pi.onitok.net/",
+          "pricePlnNet": 900,
+          "orderUrl": "https://user.onitok.com/?plan=hardware-only&device=pi-onitok-net",
+          "runtimeRepository": "github:onitok-com/pi-onitok-net"
+        },
+        {
+          "deviceId": "orin-onitok-net",
+          "name": "Onitok ORIN (Jetson Orin)",
+          "url": "https://orin.onitok.net/",
+          "pricePlnNet": 2900,
+          "orderUrl": "https://user.onitok.com/?plan=hardware-only&device=orin-onitok-net",
+          "runtimeRepository": "github:onitok-com/orin-onitok-net"
+        }
+      ]
     }
   ]
 }
