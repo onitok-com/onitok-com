@@ -16,7 +16,8 @@ header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: no-referrer');
 header('X-Frame-Options: DENY');
 header('Cache-Control: no-store');
-header("Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://onitok.com https://personauth.com; frame-src 'self' https://onitok.com; frame-ancestors 'none'; base-uri 'self'");
+$cspNonce = base64_encode(random_bytes(16));
+header("Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-{$cspNonce}' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://onitok.com https://personauth.com; frame-src 'self' https://onitok.com; frame-ancestors 'none'; base-uri 'self'");
 
 $actor = OnitokAuth::actor();
 $csrf = OnitokAuth::csrfToken();
@@ -195,7 +196,7 @@ $email = $actor !== null ? htmlspecialchars((string)$actor['email'], ENT_QUOTES 
     </section>
   </main>
 
-  <script>
+  <script nonce="<?= htmlspecialchars($cspNonce, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
     (function () {
       const CSRF = <?= json_encode($csrf) ?>;
       let activeCfg = null;

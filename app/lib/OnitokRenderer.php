@@ -16,8 +16,9 @@ final class OnitokRenderer
         return htmlspecialchars($v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     }
 
-    public static function render(array $cfg): string
+    public static function render(array $cfg, string $cspNonce = ''): string
     {
+        $nonceAttr = $cspNonce !== '' ? ' nonce="' . self::h($cspNonce) . '"' : '';
         $cfg = OnitokPageDsl::migrate($cfg);
         $b = $cfg['brand'];
         $t = $cfg['theme'];
@@ -254,7 +255,7 @@ final class OnitokRenderer
 
   <script src="https://api.prototypowanie.pl/client/live-prices.js" data-channel="pay-onitok-com" defer></script>
   <script src="https://cdn.jsdelivr.net/gh/semcod/portalmenu@9edbccfa3a311e5256540c6ff184ab5e3ac38edd/portalmenu.js" data-portalmenu data-title="PortalHub • PersonAuth" defer></script>
-  <script>
+  <script{$nonceAttr}>
     (function () {
       var btn = document.getElementById('langToggle');
       if (!btn) return;

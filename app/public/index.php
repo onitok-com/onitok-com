@@ -36,10 +36,11 @@ try {
         echo json_encode(OnitokPageDsl::openapi(OnitokPageDsl::current()), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
         exit;
     }
+    $cspNonce = base64_encode(random_bytes(16));
     header('Content-Type: text/html; charset=utf-8');
     header('Cache-Control: no-cache');
-    header("Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://api.prototypowanie.pl; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://api.prototypowanie.pl https://personauth.com; frame-ancestors 'none'; base-uri 'self'");
-    echo OnitokRenderer::render(OnitokPageDsl::overlayLiveOffers(OnitokPageDsl::current()));
+    header("Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-{$cspNonce}' https://cdn.jsdelivr.net https://api.prototypowanie.pl; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://api.prototypowanie.pl https://personauth.com; frame-ancestors 'none'; base-uri 'self'");
+    echo OnitokRenderer::render(OnitokPageDsl::overlayLiveOffers(OnitokPageDsl::current()), $cspNonce);
 } catch (\Throwable $e) {
     $code = $e->getCode();
     $status = (is_int($code) && $code >= 400 && $code < 600) ? $code : 500;
